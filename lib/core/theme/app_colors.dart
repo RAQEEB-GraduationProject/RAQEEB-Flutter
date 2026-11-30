@@ -37,6 +37,7 @@ abstract final class AppColors {
   static const Color disabledText = Color(0xFFA9B8BB); // Disabled text
   static const Color fieldBorder = Color(0xFFCAE1E7); // Text field border
   static const Color background = Color(0xFFFFFFFF); // Screen background
+  static const Color blushBackground = Color(0xFFFCF6F6); // Check-in analysis screen & header background
 
   // Home screen (estimated from the Patient Home design)
   static const Color softPink = Color(0xFFF2709C); // Check-in CTA - selected nav item

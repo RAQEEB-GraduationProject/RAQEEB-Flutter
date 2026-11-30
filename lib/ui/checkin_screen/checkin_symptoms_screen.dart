@@ -3,6 +3,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_styles.dart';
 import '../../data/models/symptom.dart';
 import '../../l10n/app_localizations.dart';
+import '../checkin_analysis_screen/checkin_analysis_screen.dart';
 import '../home_screen/widgets/evening_checkin_card.dart' show Mood;
 import 'widgets/checkin_bottom_bar.dart';
 import 'widgets/checkin_progress_header.dart';
@@ -66,9 +67,14 @@ class _CheckinSymptomsScreenState extends State<CheckinSymptomsScreen> {
   }
 
   void _continue() {
+    // Hand over to the analysis screen. `result: true` is delivered to Home
+    // (which awaits this flow) so the check-in is still marked completed.
     // TODO: navigate to the Severity step once that screen exists.
-    // For now, we just finish the flow and return true to mark it completed.
-    Navigator.pop(context, true);
+    Navigator.pushReplacementNamed(
+      context,
+      CheckinAnalysisScreen.route,
+      result: true,
+    );
   }
 
   @override

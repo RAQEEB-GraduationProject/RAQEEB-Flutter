@@ -28,21 +28,12 @@ class ProfileHeaderBar extends StatelessWidget {
       child: Row(
         children: [
           const SizedBox(width: 8),
-          Container(
+          Image.asset(
+            'assets/images/raqeeb_ribbon.png',
             width: 32,
             height: 32,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              gradient: AppColors.primaryGradient,
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Text(
-              'R',
-              style: AppStyles.jakartaBoldSurface14.copyWith(
-                fontSize: 17,
-                letterSpacing: 0,
-              ),
-            ),
+            fit: BoxFit.contain,
+            errorBuilder: (_, _, _) => const SizedBox(width: 32, height: 32),
           ),
           const SizedBox(width: 8),
           Column(

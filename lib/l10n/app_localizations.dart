@@ -1025,7 +1025,7 @@ abstract class AppLocalizations {
   /// No description provided for @profileMrnValue.
   ///
   /// In en, this message translates to:
-  /// **'KFSH-904218-ONC'**
+  /// **'BHY-904218-ONC'**
   String get profileMrnValue;
 
   /// No description provided for @profileAssignedOncologist.
@@ -1097,7 +1097,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsClinicName.
   ///
   /// In en, this message translates to:
-  /// **'KFSH&RC Oncology Patient'**
+  /// **'Bahiya Hospital Oncology Patient'**
   String get settingsClinicName;
 
   /// No description provided for @settingsAssignedCareTeam.
@@ -1349,7 +1349,7 @@ abstract class AppLocalizations {
   /// No description provided for @logoutSyncNote.
   ///
   /// In en, this message translates to:
-  /// **'Your saved check-ins, vitals history, and symptom logs remain safely synchronized with KFSH&RC.'**
+  /// **'Your saved check-ins, vitals history, and symptom logs remain safely synchronized with Bahiya Hospital.'**
   String get logoutSyncNote;
 
   /// No description provided for @logoutConfirm.
@@ -1561,6 +1561,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to Home'**
   String get sosBackToHome;
+
+  /// No description provided for @analysisBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'RAQEEB CARE'**
+  String get analysisBrand;
+
+  /// No description provided for @analysisTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check In Analysis'**
+  String get analysisTitle;
+
+  /// No description provided for @analysisHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyzing Your Check-in'**
+  String get analysisHeadline;
+
+  /// No description provided for @analysisSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'re reviewing your symptoms and responses to prepare your health assessment. This may take a few moments.'**
+  String get analysisSubtitle;
+
+  /// No description provided for @analysisStepSubmittedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in Submitted'**
+  String get analysisStepSubmittedTitle;
+
+  /// No description provided for @analysisStepSubmittedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptoms and vitals safely recorded'**
+  String get analysisStepSubmittedSubtitle;
+
+  /// No description provided for @analysisStepAnalyzingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyzing Reported Symptoms'**
+  String get analysisStepAnalyzingTitle;
+
+  /// No description provided for @analysisStepAnalyzingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cross-referencing reported severity guidelines'**
+  String get analysisStepAnalyzingSubtitle;
+
+  /// No description provided for @analysisStepPreparingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing Your Assessment'**
+  String get analysisStepPreparingTitle;
+
+  /// No description provided for @analysisStepPreparingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Synthesizing recommendations for your care team'**
+  String get analysisStepPreparingSubtitle;
+
+  /// No description provided for @analysisStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get analysisStatusCompleted;
+
+  /// No description provided for @analysisStatusInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In Progress'**
+  String get analysisStatusInProgress;
+
+  /// No description provided for @analysisStatusUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get analysisStatusUpcoming;
+
+  /// No description provided for @analysisSecureNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypted & synchronized with Bahiya Hospital Oncology Care Registry'**
+  String get analysisSecureNote;
+
+  /// No description provided for @analysisPleaseWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait while we process your information.'**
+  String get analysisPleaseWait;
 }
 
 class _AppLocalizationsDelegate

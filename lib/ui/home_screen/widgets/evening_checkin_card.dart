@@ -92,7 +92,7 @@ class EveningCheckinCard extends StatelessWidget {
                   child: _MoodButton(
                     mood: mood,
                     selected: mood == selectedMood,
-                    enabled: !completed,
+                    enabled: true,
                     onTap: () => onMoodSelected(mood),
                   ),
                 ),
@@ -217,7 +217,8 @@ class _StartButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    final bool disabled = completed || !canStart;
+    // Once completed the patient can still re-open the check-in.
+    final bool disabled = !canStart;
     final Color bg = disabled
         ? AppColors.surface.withValues(alpha: 0.12)
         : AppColors.softPink;
@@ -248,7 +249,7 @@ class _StartButton extends StatelessWidget {
             children: [
               Text(
                 completed
-                    ? l.eveningCheckinCompletedButton
+                    ? l.eveningCheckinStartButton
                     : l.eveningCheckinStartButton,
                 style: AppStyles.jakartaBoldSurface14.copyWith(
                   fontSize: 15,
@@ -257,7 +258,7 @@ class _StartButton extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Icon(
-                completed ? Icons.check_rounded : Icons.arrow_forward_rounded,
+                completed ? Icons.refresh_rounded : Icons.arrow_forward_rounded,
                 size: 18,
                 color: disabled && !completed ? AppColors.surface.withValues(alpha: 0.5) : AppColors.surface,
               ),
