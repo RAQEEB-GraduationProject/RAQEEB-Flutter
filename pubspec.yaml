@@ -1,5 +1,5 @@
-name: testingg
-description: "A new Flutter project."
+name: raqeeb
+description: "A Gradution Project."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -35,6 +35,11 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   google_fonts: ^9.0.0
+  flutter_svg: ^2.3.0
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  device_preview_plus: ^2.9.5
 
 dev_dependencies:
   flutter_test:
@@ -58,7 +63,7 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
-
+  generate: true # Add this line
   # To add assets to your application, add an assets section, like this:
   assets:
       - assets/images/splash_background.png
