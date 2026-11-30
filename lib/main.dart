@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:raqeeb/core/theme/app_theme.dart';
 import 'package:raqeeb/ui/login_screen/login_screen.dart';
-import 'package:raqeeb/ui/settings/settings_screen.dart';
+import 'package:raqeeb/ui/settings_screen/settings_screen.dart';
 import 'package:raqeeb/ui/main_shell/main_shell.dart';
 import 'package:raqeeb/ui/sos_screens/sos_confirmation_screen.dart';
 import 'package:raqeeb/ui/sos_screens/sos_sent_screen.dart';

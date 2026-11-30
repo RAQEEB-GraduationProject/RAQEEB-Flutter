@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:raqeeb/l10n/app_localizations.dart';
-import 'package:raqeeb/ui/settings/settings_screen.dart';
+import 'package:raqeeb/ui/settings_screen/settings_screen.dart';
 import 'widgets/clinical_dossier_card.dart';
 import 'widgets/oncology_protocol_card.dart';
 import 'widgets/profile_header_bar.dart';

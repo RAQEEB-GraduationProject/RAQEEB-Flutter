@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:raqeeb/core/theme/app_colors.dart';
 import 'package:raqeeb/core/theme/app_styles.dart';
 import 'package:raqeeb/l10n/app_localizations.dart';
-import 'package:raqeeb/ui/settings/language_bottom_sheet.dart';
-import 'package:raqeeb/ui/settings/widgets/icon_badge.dart';
+import 'package:raqeeb/ui/settings_screen/language_bottom_sheet.dart';
+import 'package:raqeeb/ui/settings_screen/widgets/icon_badge.dart';
 
 class PreferencesCard extends StatelessWidget {
   final bool alertsEnabled;
