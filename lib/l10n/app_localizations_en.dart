@@ -298,7 +298,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get checkinContinueButton => 'Continue to Severity (Step 2)';
+  String get checkinContinueButton =>
+      'Continue to Follow-up Questions (Step 2)';
 
   @override
   String get checkinBackHomeButton => 'Back to Home';
@@ -449,7 +450,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifBody4 =>
-      'Your scheduled 8:00 AM check-in was logged. Vitals and symptoms archived in your health history.';
+      'Your scheduled 8:00 AM check-in was logged. Symptoms and answers archived in your health history.';
 
   @override
   String get notifAction4 => 'View Check-in';
@@ -687,7 +688,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logoutSyncNote =>
-      'Your saved check-ins, vitals history, and symptom logs remain safely synchronized with Bahiya Hospital.';
+      'Your saved check-ins and symptom logs remain safely synchronized with your hospital.';
 
   @override
   String get logoutConfirm => 'Yes, Log Out';
@@ -820,7 +821,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get analysisStepSubmittedSubtitle =>
-      'Symptoms and vitals safely recorded';
+      'Symptoms and answers safely recorded';
 
   @override
   String get analysisStepAnalyzingTitle => 'Analyzing Reported Symptoms';
@@ -852,4 +853,823 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get analysisPleaseWait =>
       'Please wait while we process your information.';
+
+  @override
+  String get notAssigned => 'Not assigned';
+
+  @override
+  String get retryButton => 'Retry';
+
+  @override
+  String get profileLoadError =>
+      'Could not load your profile. Check your connection and try again.';
+
+  @override
+  String profileAgeYears(int age) {
+    return '$age Years Old';
+  }
+
+  @override
+  String profilePatientIdBadge(String patientId, String status) {
+    return 'Patient ID #$patientId • $status';
+  }
+
+  @override
+  String get profileEnrollmentActive => 'Active Clinical Enrollment';
+
+  @override
+  String get profileEnrollmentInactive => 'Inactive Profile';
+
+  @override
+  String profileCycleTimelineValue(int cycle, int total, int day) {
+    return 'Cycle $cycle of $total • Day $day';
+  }
+
+  @override
+  String get profileNoPatientLinked =>
+      'No patient profile is linked to this account yet. Please contact your hospital.';
+
+  @override
+  String get checkinSymptomsLoadError =>
+      'Could not load the symptoms. Check your connection and try again.';
+
+  @override
+  String get checkinQuestionsTitle => 'Symptom Details';
+
+  @override
+  String get checkinQuestionsSubtitle =>
+      'Answer every question for each symptom you selected.';
+
+  @override
+  String checkinSymptomOf(int current, int total) {
+    return 'Symptom $current of $total';
+  }
+
+  @override
+  String get checkinNextSymptom => 'Next Symptom';
+
+  @override
+  String get checkinPreviousSymptom => 'Previous';
+
+  @override
+  String get checkinSendButton => 'Send Check-in';
+
+  @override
+  String get checkinAnswerAllHint => 'Answer all questions to continue';
+
+  @override
+  String checkinAnsweredCount(int answered, int total) {
+    return '$answered of $total answered';
+  }
+
+  @override
+  String checkinNumberHint(int min, int max) {
+    return 'Enter a number ($min – $max)';
+  }
+
+  @override
+  String checkinNumberInvalid(int min, int max) {
+    return 'Enter a whole number between $min and $max';
+  }
+
+  @override
+  String get resultTitle => 'Check-in Result';
+
+  @override
+  String get resultThanksTitle => 'Thank you, your check-in was sent';
+
+  @override
+  String get resultThanksBody =>
+      'Your care team can see your answers. Keep following your treatment plan.';
+
+  @override
+  String get resultHighTitle => 'Your care team has been informed';
+
+  @override
+  String get resultHighBody =>
+      'Some of your symptoms need attention. Your care team will review them soon.';
+
+  @override
+  String get resultUrgentTitle => 'Please contact your care team now';
+
+  @override
+  String get resultUrgentBody =>
+      'Your answers show a warning sign and your care team has been alerted. If you feel very unwell, use SOS or go to the emergency department.';
+
+  @override
+  String get resultFeelFineTitle => 'Great, no symptoms today';
+
+  @override
+  String get resultFeelFineBody =>
+      'Thank you for checking in. Keep resting and stay hydrated.';
+
+  @override
+  String get resultSendError => 'Could not send your check-in.';
+
+  @override
+  String get resultSymptomsTitle => 'Your symptoms';
+
+  @override
+  String resultGradeLabel(int grade) {
+    return 'Grade $grade';
+  }
+
+  @override
+  String get resultUseSos => 'Use SOS';
+
+  @override
+  String get resultBackHome => 'Back to Home';
+
+  @override
+  String get riskLevelNone => 'No grade';
+
+  @override
+  String get riskLevelLow => 'Low';
+
+  @override
+  String get riskLevelModerate => 'Moderate';
+
+  @override
+  String get riskLevelHigh => 'High';
+
+  @override
+  String get riskLevelUrgent => 'Urgent';
+
+  @override
+  String get profileAssignedNurse => 'Assigned Nurse';
+
+  @override
+  String get profileAssignedDoctor => 'Assigned Doctor';
+
+  @override
+  String get checkinCancelReturnHome => 'Cancel & Return to Home';
+
+  @override
+  String get checkinContinueToQuestions =>
+      'Continue to Follow-up Questions (Step 2)';
+
+  @override
+  String cgFeelingTitle(String name) {
+    return 'How is $name feeling?';
+  }
+
+  @override
+  String cgFeelingSubtitle(String name) {
+    return 'Select any symptoms $name has experienced since the last dose or check-in.';
+  }
+
+  @override
+  String cgFeelsFineTitle(String name) {
+    return '$name feels fine';
+  }
+
+  @override
+  String cgSymptomsSelectedFor(int count, String name) {
+    return '$count selected for $name';
+  }
+
+  @override
+  String get severityDetailsFollow => 'Severity details will follow';
+
+  @override
+  String get questionsTitle => 'Follow-up Questions';
+
+  @override
+  String questionsSymptomTracked(int current, int total) {
+    return 'SYMPTOM $current OF $total TRACKED';
+  }
+
+  @override
+  String questionChip(int current, int total) {
+    return 'Q$current OF $total';
+  }
+
+  @override
+  String get questionsContinue => 'Continue';
+
+  @override
+  String get questionsContinueToReview => 'Continue to Final Review';
+
+  @override
+  String get questionsPreviousStep => 'Previous Step';
+
+  @override
+  String get questionsTipTitle => 'Care Companion Tip';
+
+  @override
+  String get questionsTipBody =>
+      'Answer based on how you have felt since your last check-in. There are no wrong answers.';
+
+  @override
+  String get cgTipTitle => 'Care Team Note';
+
+  @override
+  String cgTipBody(String name) {
+    return 'Answer based on what $name told you or what you observed today.';
+  }
+
+  @override
+  String cgOnBehalfTitle(String name) {
+    return 'Reporting on behalf of $name';
+  }
+
+  @override
+  String get cgOnBehalfSubtitle =>
+      'You are entering the patient\'s clinical log';
+
+  @override
+  String get reviewStepTitle => 'Final Review';
+
+  @override
+  String get reviewHeadline => 'Review Today\'s Check-in';
+
+  @override
+  String get reviewSubtitle =>
+      'Please check your symptoms and answers before submitting to your oncology care team.';
+
+  @override
+  String cgReviewHeadline(String name) {
+    return 'Review $name\'s Check-in';
+  }
+
+  @override
+  String cgReviewSubtitle(String name) {
+    return 'Please verify $name\'s reported symptoms and answers before submitting to the care team.';
+  }
+
+  @override
+  String get reviewAfterSubmitTitle => 'After you submit';
+
+  @override
+  String reviewAfterSubmitBody(String team) {
+    return 'Your check-in will be evaluated under CTCAE rules and routed to $team.';
+  }
+
+  @override
+  String get reviewCareTeamFallback => 'your care team';
+
+  @override
+  String get reviewAnd => 'and';
+
+  @override
+  String get reviewSummaryTitle => 'Check-in Summary';
+
+  @override
+  String get reviewSummarySymptoms => 'Symptoms';
+
+  @override
+  String get reviewSummaryAnswers => 'Answers';
+
+  @override
+  String get reviewSummaryMood => 'Mood';
+
+  @override
+  String get reviewSummaryTime => 'Time';
+
+  @override
+  String get reviewSummaryNoMood => 'Not selected';
+
+  @override
+  String get reviewReportedSymptoms => 'Reported Symptoms';
+
+  @override
+  String get reviewEdit => 'Edit';
+
+  @override
+  String get reviewTreatmentContext => 'Treatment Context';
+
+  @override
+  String get reviewSubmit => 'Submit Daily Check-in';
+
+  @override
+  String cgReviewSubmit(String name) {
+    return 'Submit Check-in for $name';
+  }
+
+  @override
+  String get reviewSending => 'Sending...';
+
+  @override
+  String get reviewBackToQuestions => 'Back to Follow-up Questions';
+
+  @override
+  String cgReportingFor(String name) {
+    return 'Reporting for $name';
+  }
+
+  @override
+  String get cgReportingForSubtitle =>
+      'You are entering the patient\'s information.';
+
+  @override
+  String cgCaregiverLabel(String name) {
+    return 'Caregiver: $name';
+  }
+
+  @override
+  String get cgAuthorized => 'Authorized';
+
+  @override
+  String get activePatient => 'Active Patient';
+
+  @override
+  String patientMrnShort(String mrn) {
+    return 'MRN #$mrn';
+  }
+
+  @override
+  String patientAgeShort(int age) {
+    return 'Age $age';
+  }
+
+  @override
+  String get careTeamRoutingTitle => 'Automatic Care Team Routing';
+
+  @override
+  String get liveChip => 'Live';
+
+  @override
+  String cgConsent(String name) {
+    return 'By submitting, I confirm that I am authorized to report health details on behalf of $name and the entries represent the patient\'s condition today.';
+  }
+
+  @override
+  String get cgConsentRequired => 'Please confirm the authorization first.';
+
+  @override
+  String get statusGreen => 'GREEN • STABLE';
+
+  @override
+  String get statusYellow => 'YELLOW • NEEDS ATTENTION';
+
+  @override
+  String get statusOrange => 'ORANGE • HIGHER RISK';
+
+  @override
+  String get statusRed => 'RED • CRITICAL';
+
+  @override
+  String get statusMissing => 'MISSING CHECK-IN';
+
+  @override
+  String get statusShortStable => 'STABLE';
+
+  @override
+  String get statusShortAttention => 'NEEDS ATTENTION';
+
+  @override
+  String get statusShortHigh => 'HIGH RISK';
+
+  @override
+  String get statusShortCritical => 'CRITICAL';
+
+  @override
+  String get resultCheckinComplete => 'Check-in Complete';
+
+  @override
+  String get resultHeaderHome => 'Home';
+
+  @override
+  String get resultHeaderEmergency => 'Emergency Result';
+
+  @override
+  String get resultGreenTitle => 'Symptoms Look Stable & On Track';
+
+  @override
+  String get resultGreenBody =>
+      'Great job checking in today. Your answers show no concerning pattern. Keep up your routine and stay well hydrated.';
+
+  @override
+  String get resultYellowTitle =>
+      'Mild Symptoms Reported — Self-Care Recommended';
+
+  @override
+  String get resultYellowBody =>
+      'Your symptoms are mild. No escalation is needed now. Follow the self-care steps below and keep monitoring how you feel.';
+
+  @override
+  String get resultOrangeTitle => 'Higher-Risk Symptoms Detected';
+
+  @override
+  String get resultOrangeBody =>
+      'Your answers show a higher-risk symptom pattern under CTCAE rules. Your care team has been alerted automatically.';
+
+  @override
+  String get resultRedTitle => 'Immediate Attention Required';
+
+  @override
+  String get resultRedBody =>
+      'Your answers include a warning sign. Go to the nearest emergency department or call an ambulance now. Your care team has been alerted.';
+
+  @override
+  String get resultCtcaeFooter =>
+      'CTCAE rule-based decision support • Not a medical diagnosis.';
+
+  @override
+  String resultSymptomCluster(int n) {
+    return 'SYMPTOM $n';
+  }
+
+  @override
+  String get resultCareTeamTitle => 'Your Care Team';
+
+  @override
+  String get resultAlertSent => 'Alert sent to your care team';
+
+  @override
+  String get resultAlertSeen => 'Your care team has reviewed it';
+
+  @override
+  String get resultLoggedRecord =>
+      'Logged in the care record — reviewed during regular clinic follow-up.';
+
+  @override
+  String get resultNextCheckinTitle => 'Next Scheduled Check-in';
+
+  @override
+  String get planTitleGreen => 'Today\'s Wellness Plan';
+
+  @override
+  String get planTitleYellow => 'Recommended Self-Care Steps';
+
+  @override
+  String get planTitleOrange => 'Immediate Care Plan';
+
+  @override
+  String get planTitleRed => 'Emergency Steps';
+
+  @override
+  String stepsCount(int n) {
+    return '$n Steps';
+  }
+
+  @override
+  String get planG1T => 'Daily Hydration Target';
+
+  @override
+  String get planG1B =>
+      'Drink at least 2 liters of water or fluids throughout the day.';
+
+  @override
+  String get planG2T => 'Timely Medication';
+
+  @override
+  String get planG2B => 'Continue the prescribed medicines on schedule.';
+
+  @override
+  String get planG3T => 'Gentle Movement & Rest';
+
+  @override
+  String get planG3B =>
+      'Take short light walks and rest when the body needs it.';
+
+  @override
+  String get planY1T => 'Hydration & Small Meals';
+
+  @override
+  String get planY1B =>
+      'Sip small amounts of water or clear broth; eat bland, light snacks.';
+
+  @override
+  String get planY2T => 'Adequate Rest';
+
+  @override
+  String get planY2B =>
+      'Schedule 20–30 minute rest breaks between daily activities.';
+
+  @override
+  String get planY3T => 'Track Symptoms';
+
+  @override
+  String get planY3B =>
+      'Send a new check-in if anything changes or gets worse.';
+
+  @override
+  String get planO1T => 'Contact the Care Team';
+
+  @override
+  String get planO1B =>
+      'Your care team has been alerted. Expect a call and keep your phone close.';
+
+  @override
+  String get planO2T => 'Follow Your Prescriptions';
+
+  @override
+  String get planO2B =>
+      'Take only the medicines prescribed by your doctor for these symptoms.';
+
+  @override
+  String get planO3T => 'Keep Monitoring';
+
+  @override
+  String get planO3B =>
+      'If symptoms get worse, send a new check-in or use SOS.';
+
+  @override
+  String get planR1T => 'Go to Emergency Now';
+
+  @override
+  String get planR1B =>
+      'Go to the nearest emergency department or call an ambulance. Do not wait.';
+
+  @override
+  String get planR2T => 'Bring Your Treatment Details';
+
+  @override
+  String get planR2B =>
+      'Take your medication list and tell the staff you are on chemotherapy.';
+
+  @override
+  String get planR3T => 'Keep Your Phone On';
+
+  @override
+  String get planR3B => 'Your care team has been alerted and may call you.';
+
+  @override
+  String get callCareTeam => 'Call Care Team';
+
+  @override
+  String callEmergency(String number) {
+    return 'Call Emergency ($number)';
+  }
+
+  @override
+  String get safetyNoteTitle => 'Safety Note';
+
+  @override
+  String get safetyNoteBody =>
+      'If symptoms get worse unexpectedly, call your care team or use SOS at any time.';
+
+  @override
+  String get cgBrand => 'RAQEEB CARE';
+
+  @override
+  String get cgTitleGreen => 'No concerning condition';
+
+  @override
+  String get cgTitleYellow => 'Mild Symptoms Reported';
+
+  @override
+  String get cgTitleOrange => 'Elevated Risk Detected';
+
+  @override
+  String get cgTitleRed => 'Critical condition identified';
+
+  @override
+  String get cgTitleMissing => 'Today\'s check-in is missing';
+
+  @override
+  String cgMissingBody(String name) {
+    return '$name has not sent a check-in today.';
+  }
+
+  @override
+  String cgLastCheckin(String time) {
+    return 'Last check-in: $time';
+  }
+
+  @override
+  String get cgNoCheckinYet => 'No check-ins yet';
+
+  @override
+  String get cgActionGreen => 'Continue routine monitoring.';
+
+  @override
+  String get cgActionYellow =>
+      'Keep monitoring and review the latest check-in.';
+
+  @override
+  String get cgActionOrange => 'Care team alerted — follow-up required.';
+
+  @override
+  String get cgActionRed =>
+      'Immediate action required — take the patient to emergency care now.';
+
+  @override
+  String get cgEnterOnBehalf => 'Enter today\'s check-in on behalf';
+
+  @override
+  String get cgViewDetails => 'View check-in details';
+
+  @override
+  String get cgOpenAlert => 'Open alert details';
+
+  @override
+  String cgCallName(String name) {
+    return 'Call $name';
+  }
+
+  @override
+  String get cgPatientPhone => 'Patient phone';
+
+  @override
+  String get cgContactsTitle => 'One-touch care team contacts';
+
+  @override
+  String cgActiveAlerts(int n) {
+    return '$n Active';
+  }
+
+  @override
+  String get cgActiveAlertsSub => 'Unreviewed alerts';
+
+  @override
+  String get cgNoActiveAlerts => 'No active alerts';
+
+  @override
+  String get cgCurrentMeds => 'Current medication';
+
+  @override
+  String get cgSymptomsTile => 'Symptoms';
+
+  @override
+  String get cgGradeTile => 'Highest grade';
+
+  @override
+  String get cgAlertTile => 'Alert';
+
+  @override
+  String get cgAlertNone => 'None';
+
+  @override
+  String get cgAlertSent => 'Sent';
+
+  @override
+  String get cgAlertSeen => 'Reviewed';
+
+  @override
+  String get cgSos => 'SOS - Alert my care team';
+
+  @override
+  String cgChemoCycle(int cycle, int day) {
+    return 'Chemotherapy Cycle $cycle • Day $day';
+  }
+
+  @override
+  String get cgResultBodyGreen =>
+      'The patient\'s latest check-in shows no concerning symptoms. Continue routine monitoring.';
+
+  @override
+  String get cgResultBodyYellow =>
+      'The patient\'s latest check-in indicates mild symptoms that need attention and continued monitoring.';
+
+  @override
+  String get cgResultBodyOrange =>
+      'The patient\'s latest check-in indicates an elevated risk level that requires prompt clinical follow-up.';
+
+  @override
+  String get cgResultBodyRed =>
+      'The patient\'s latest check-in includes a warning sign. Take the patient to emergency care now.';
+
+  @override
+  String get cgActionsTitle => 'Recommended actions';
+
+  @override
+  String get cgBackHome => 'Back to caregiver home';
+
+  @override
+  String get navAlerts => 'Alerts';
+
+  @override
+  String get alertsTitle => 'Alerts';
+
+  @override
+  String get alertsEmpty => 'No alerts in the last 30 days.';
+
+  @override
+  String get alertUrgentLabel => 'Urgent alert';
+
+  @override
+  String get alertHighLabel => 'High alert';
+
+  @override
+  String get alertReviewed => 'Reviewed by the care team';
+
+  @override
+  String get alertWaiting => 'Waiting for care team review';
+
+  @override
+  String get medsTitle => 'Medications';
+
+  @override
+  String get medsEmpty => 'No active medications recorded.';
+
+  @override
+  String get medsManagedNote => 'Medications are managed by the care team.';
+
+  @override
+  String get meTitle => 'My Account';
+
+  @override
+  String get meRoleCaregiver => 'Caregiver';
+
+  @override
+  String get meHospital => 'Hospital';
+
+  @override
+  String get mePatient => 'Patient';
+
+  @override
+  String get meLanguage => 'Language';
+
+  @override
+  String get loadError =>
+      'Could not load the data. Check your connection and try again.';
+
+  @override
+  String get relSpouse => 'Spouse';
+
+  @override
+  String get relSon => 'Son';
+
+  @override
+  String get relDaughter => 'Daughter';
+
+  @override
+  String get relMother => 'Mother';
+
+  @override
+  String get relFather => 'Father';
+
+  @override
+  String get relSibling => 'Sibling';
+
+  @override
+  String get relRelative => 'Relative';
+
+  @override
+  String get relFriend => 'Friend';
+
+  @override
+  String get relOther => 'Other';
+
+  @override
+  String get cgRelationshipLabel => 'Relationship';
+
+  @override
+  String get cgPrimaryCaregiver => 'Primary caregiver';
+
+  @override
+  String get cgYouArePrimary => 'You are the primary caregiver';
+
+  @override
+  String get yesLabel => 'Yes';
+
+  @override
+  String get noLabel => 'No';
+
+  @override
+  String get reportedByPatient => 'Sent by the patient';
+
+  @override
+  String reportedByCaregiver(String name) {
+    return 'Reported by $name';
+  }
+
+  @override
+  String reportedByCaregiverRel(String name, String relationship) {
+    return 'Reported by $name ($relationship)';
+  }
+
+  @override
+  String cgCaregiverLabelRel(String name, String relationship) {
+    return 'Caregiver: $name ($relationship)';
+  }
+
+  @override
+  String get cgMyPatientsTitle => 'My patients';
+
+  @override
+  String cgMyPatientsCount(int count) {
+    return 'My patients ($count)';
+  }
+
+  @override
+  String get cgPickerSubtitle =>
+      'Choose the patient whose check-ins and alerts you want to see.';
+
+  @override
+  String get cgSwitchPatient => 'Switch';
+
+  @override
+  String cgLookingAfter(int count) {
+    return 'You look after $count patients';
+  }
+
+  @override
+  String cgOthersNeedAttention(int count) {
+    return '$count other patient(s) need attention';
+  }
+
+  @override
+  String cgAlertsBadge(int count) {
+    return '$count alerts';
+  }
+
+  @override
+  String get cgNoLongerAssigned =>
+      'You are no longer assigned to this patient. Your patient list was updated.';
+
+  @override
+  String get profilePrimaryCaregiver => 'Primary Caregiver';
 }

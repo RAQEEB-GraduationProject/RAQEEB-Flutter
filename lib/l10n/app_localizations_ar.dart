@@ -300,7 +300,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get checkinContinueButton => 'المتابعة إلى شدة العرض (الخطوة 2)';
+  String get checkinContinueButton => 'المتابعة إلى أسئلة المتابعة (الخطوة 2)';
 
   @override
   String get checkinBackHomeButton => 'الرجوع للرئيسية';
@@ -452,7 +452,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notifBody4 =>
-      'تم تسجيل فحصك المجدول في الساعة 8:00 ص. تم حفظ العلامات الحيوية والأعراض في سجلك الصحي.';
+      'تم تسجيل فحصك المجدول في الساعة 8:00 ص. تم حفظ الأعراض والإجابات في سجلك الصحي.';
 
   @override
   String get notifAction4 => 'عرض الفحص';
@@ -687,7 +687,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get logoutSyncNote =>
-      'تبقى فحوصاتك المحفوظة وتاريخ العلامات الحيوية وسجلات الأعراض متزامنة بأمان مع مستشفى بهية.';
+      'تبقى تسجيلاتك المحفوظة وسجلات الأعراض متزامنة بأمان مع المستشفى.';
 
   @override
   String get logoutConfirm => 'نعم، تسجيل الخروج';
@@ -820,7 +820,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get analysisStepSubmittedSubtitle =>
-      'تم تسجيل الأعراض والعلامات الحيوية بأمان';
+      'تم تسجيل الأعراض والإجابات بأمان';
 
   @override
   String get analysisStepAnalyzingTitle => 'تحليل الأعراض المُبلَّغ عنها';
@@ -850,4 +850,812 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get analysisPleaseWait => 'يرجى الانتظار أثناء معالجة معلوماتك.';
+
+  @override
+  String get notAssigned => 'غير محدد';
+
+  @override
+  String get retryButton => 'إعادة المحاولة';
+
+  @override
+  String get profileLoadError =>
+      'تعذر تحميل ملفك الشخصي. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String profileAgeYears(int age) {
+    return '$age عاماً';
+  }
+
+  @override
+  String profilePatientIdBadge(String patientId, String status) {
+    return 'رقم المريض #$patientId • $status';
+  }
+
+  @override
+  String get profileEnrollmentActive => 'تسجيل سريري نشط';
+
+  @override
+  String get profileEnrollmentInactive => 'ملف غير نشط';
+
+  @override
+  String profileCycleTimelineValue(int cycle, int total, int day) {
+    return 'الدورة $cycle من $total • اليوم $day';
+  }
+
+  @override
+  String get profileNoPatientLinked =>
+      'لا يوجد ملف مريض مرتبط بهذا الحساب بعد. يرجى التواصل مع المستشفى.';
+
+  @override
+  String get checkinSymptomsLoadError =>
+      'تعذر تحميل الأعراض. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get checkinQuestionsTitle => 'تفاصيل الأعراض';
+
+  @override
+  String get checkinQuestionsSubtitle => 'أجب عن كل سؤال لكل عرض قمت باختياره.';
+
+  @override
+  String checkinSymptomOf(int current, int total) {
+    return 'العرض $current من $total';
+  }
+
+  @override
+  String get checkinNextSymptom => 'العرض التالي';
+
+  @override
+  String get checkinPreviousSymptom => 'السابق';
+
+  @override
+  String get checkinSendButton => 'إرسال التسجيل';
+
+  @override
+  String get checkinAnswerAllHint => 'أجب عن جميع الأسئلة للمتابعة';
+
+  @override
+  String checkinAnsweredCount(int answered, int total) {
+    return 'تمت الإجابة على $answered من $total';
+  }
+
+  @override
+  String checkinNumberHint(int min, int max) {
+    return 'أدخل رقماً ($min – $max)';
+  }
+
+  @override
+  String checkinNumberInvalid(int min, int max) {
+    return 'أدخل رقماً صحيحاً بين $min و $max';
+  }
+
+  @override
+  String get resultTitle => 'نتيجة التسجيل';
+
+  @override
+  String get resultThanksTitle => 'شكراً لك، تم إرسال تسجيلك';
+
+  @override
+  String get resultThanksBody =>
+      'يمكن لفريق الرعاية رؤية إجاباتك. استمر في اتباع خطة علاجك.';
+
+  @override
+  String get resultHighTitle => 'تم إبلاغ فريق الرعاية';
+
+  @override
+  String get resultHighBody =>
+      'بعض أعراضك تحتاج إلى متابعة. سيراجعها فريق الرعاية قريباً.';
+
+  @override
+  String get resultUrgentTitle => 'يرجى التواصل مع فريق الرعاية الآن';
+
+  @override
+  String get resultUrgentBody =>
+      'إجاباتك تُظهر علامة تحذيرية وتم تنبيه فريق الرعاية. إذا شعرت بتعب شديد، استخدم زر الطوارئ أو توجه إلى قسم الطوارئ.';
+
+  @override
+  String get resultFeelFineTitle => 'رائع، لا توجد أعراض اليوم';
+
+  @override
+  String get resultFeelFineBody =>
+      'شكراً لتسجيلك. استمر في الراحة وشرب السوائل.';
+
+  @override
+  String get resultSendError => 'تعذر إرسال تسجيلك.';
+
+  @override
+  String get resultSymptomsTitle => 'أعراضك';
+
+  @override
+  String resultGradeLabel(int grade) {
+    return 'الدرجة $grade';
+  }
+
+  @override
+  String get resultUseSos => 'استخدم زر الطوارئ';
+
+  @override
+  String get resultBackHome => 'العودة إلى الرئيسية';
+
+  @override
+  String get riskLevelNone => 'بدون درجة';
+
+  @override
+  String get riskLevelLow => 'منخفض';
+
+  @override
+  String get riskLevelModerate => 'متوسط';
+
+  @override
+  String get riskLevelHigh => 'مرتفع';
+
+  @override
+  String get riskLevelUrgent => 'عاجل';
+
+  @override
+  String get profileAssignedNurse => 'الممرض المسؤول';
+
+  @override
+  String get profileAssignedDoctor => 'الطبيب المسؤول';
+
+  @override
+  String get checkinCancelReturnHome => 'إلغاء والعودة إلى الرئيسية';
+
+  @override
+  String get checkinContinueToQuestions =>
+      'المتابعة إلى أسئلة المتابعة (الخطوة 2)';
+
+  @override
+  String cgFeelingTitle(String name) {
+    return 'كيف حال $name؟';
+  }
+
+  @override
+  String cgFeelingSubtitle(String name) {
+    return 'اختر أي أعراض ظهرت على $name منذ آخر جرعة أو تسجيل.';
+  }
+
+  @override
+  String cgFeelsFineTitle(String name) {
+    return '$name بحالة جيدة';
+  }
+
+  @override
+  String cgSymptomsSelectedFor(int count, String name) {
+    return 'تم اختيار $count لـ $name';
+  }
+
+  @override
+  String get severityDetailsFollow => 'ستتبعها أسئلة الشدة';
+
+  @override
+  String get questionsTitle => 'أسئلة المتابعة';
+
+  @override
+  String questionsSymptomTracked(int current, int total) {
+    return 'العرض $current من $total';
+  }
+
+  @override
+  String questionChip(int current, int total) {
+    return 'س$current من $total';
+  }
+
+  @override
+  String get questionsContinue => 'متابعة';
+
+  @override
+  String get questionsContinueToReview => 'المتابعة إلى المراجعة النهائية';
+
+  @override
+  String get questionsPreviousStep => 'الخطوة السابقة';
+
+  @override
+  String get questionsTipTitle => 'نصيحة الرعاية';
+
+  @override
+  String get questionsTipBody =>
+      'أجب حسب شعورك منذ آخر تسجيل. لا توجد إجابة خاطئة.';
+
+  @override
+  String get cgTipTitle => 'ملاحظة فريق الرعاية';
+
+  @override
+  String cgTipBody(String name) {
+    return 'أجب بناءً على ما أخبرك به $name أو ما لاحظته اليوم.';
+  }
+
+  @override
+  String cgOnBehalfTitle(String name) {
+    return 'تسجيل نيابة عن $name';
+  }
+
+  @override
+  String get cgOnBehalfSubtitle => 'أنت تُدخل بيانات في السجل السريري للمريض';
+
+  @override
+  String get reviewStepTitle => 'المراجعة النهائية';
+
+  @override
+  String get reviewHeadline => 'راجع تسجيل اليوم';
+
+  @override
+  String get reviewSubtitle =>
+      'يرجى مراجعة أعراضك وإجاباتك قبل الإرسال إلى فريق رعاية الأورام.';
+
+  @override
+  String cgReviewHeadline(String name) {
+    return 'راجع تسجيل $name';
+  }
+
+  @override
+  String cgReviewSubtitle(String name) {
+    return 'يرجى التحقق من أعراض وإجابات $name قبل الإرسال إلى فريق الرعاية.';
+  }
+
+  @override
+  String get reviewAfterSubmitTitle => 'بعد الإرسال';
+
+  @override
+  String reviewAfterSubmitBody(String team) {
+    return 'سيتم تقييم التسجيل وفق معايير CTCAE وإرساله إلى $team.';
+  }
+
+  @override
+  String get reviewCareTeamFallback => 'فريق الرعاية';
+
+  @override
+  String get reviewAnd => 'و';
+
+  @override
+  String get reviewSummaryTitle => 'ملخص التسجيل';
+
+  @override
+  String get reviewSummarySymptoms => 'الأعراض';
+
+  @override
+  String get reviewSummaryAnswers => 'الإجابات';
+
+  @override
+  String get reviewSummaryMood => 'الحالة المزاجية';
+
+  @override
+  String get reviewSummaryTime => 'الوقت';
+
+  @override
+  String get reviewSummaryNoMood => 'لم يتم الاختيار';
+
+  @override
+  String get reviewReportedSymptoms => 'الأعراض المسجلة';
+
+  @override
+  String get reviewEdit => 'تعديل';
+
+  @override
+  String get reviewTreatmentContext => 'سياق العلاج';
+
+  @override
+  String get reviewSubmit => 'إرسال التسجيل اليومي';
+
+  @override
+  String cgReviewSubmit(String name) {
+    return 'إرسال التسجيل لـ $name';
+  }
+
+  @override
+  String get reviewSending => 'جارٍ الإرسال...';
+
+  @override
+  String get reviewBackToQuestions => 'العودة إلى أسئلة المتابعة';
+
+  @override
+  String cgReportingFor(String name) {
+    return 'التسجيل لـ $name';
+  }
+
+  @override
+  String get cgReportingForSubtitle => 'أنت تُدخل معلومات المريض.';
+
+  @override
+  String cgCaregiverLabel(String name) {
+    return 'مقدم الرعاية: $name';
+  }
+
+  @override
+  String get cgAuthorized => 'مُصرّح';
+
+  @override
+  String get activePatient => 'مريض نشط';
+
+  @override
+  String patientMrnShort(String mrn) {
+    return 'رقم الملف #$mrn';
+  }
+
+  @override
+  String patientAgeShort(int age) {
+    return 'العمر $age';
+  }
+
+  @override
+  String get careTeamRoutingTitle => 'توجيه تلقائي لفريق الرعاية';
+
+  @override
+  String get liveChip => 'مباشر';
+
+  @override
+  String cgConsent(String name) {
+    return 'بالإرسال، أؤكد أنني مخوّل بتسجيل البيانات الصحية نيابة عن $name وأن الإدخالات تمثل حالة المريض اليوم.';
+  }
+
+  @override
+  String get cgConsentRequired => 'يرجى تأكيد التفويض أولاً.';
+
+  @override
+  String get statusGreen => 'أخضر • مستقر';
+
+  @override
+  String get statusYellow => 'أصفر • يحتاج متابعة';
+
+  @override
+  String get statusOrange => 'برتقالي • خطورة أعلى';
+
+  @override
+  String get statusRed => 'أحمر • حرج';
+
+  @override
+  String get statusMissing => 'تسجيل مفقود';
+
+  @override
+  String get statusShortStable => 'مستقر';
+
+  @override
+  String get statusShortAttention => 'يحتاج متابعة';
+
+  @override
+  String get statusShortHigh => 'خطورة عالية';
+
+  @override
+  String get statusShortCritical => 'حرج';
+
+  @override
+  String get resultCheckinComplete => 'تم التسجيل';
+
+  @override
+  String get resultHeaderHome => 'الرئيسية';
+
+  @override
+  String get resultHeaderEmergency => 'نتيجة طارئة';
+
+  @override
+  String get resultGreenTitle => 'الأعراض مستقرة وعلى المسار الصحيح';
+
+  @override
+  String get resultGreenBody =>
+      'أحسنت بتسجيلك اليوم. إجاباتك لا تُظهر أي نمط مقلق. استمر في روتينك واشرب كمية كافية من السوائل.';
+
+  @override
+  String get resultYellowTitle => 'أعراض خفيفة — يُنصح بالرعاية الذاتية';
+
+  @override
+  String get resultYellowBody =>
+      'أعراضك خفيفة ولا حاجة للتصعيد الآن. اتبع خطوات الرعاية الذاتية أدناه واستمر في متابعة حالتك.';
+
+  @override
+  String get resultOrangeTitle => 'تم رصد أعراض عالية الخطورة';
+
+  @override
+  String get resultOrangeBody =>
+      'إجاباتك تُظهر نمط أعراض عالي الخطورة وفق معايير CTCAE. تم تنبيه فريق الرعاية تلقائياً.';
+
+  @override
+  String get resultRedTitle => 'مطلوب تدخل فوري';
+
+  @override
+  String get resultRedBody =>
+      'إجاباتك تتضمن علامة تحذيرية. توجه إلى أقرب قسم طوارئ أو اتصل بالإسعاف الآن. تم تنبيه فريق الرعاية.';
+
+  @override
+  String get resultCtcaeFooter =>
+      'دعم قرار قائم على قواعد CTCAE • ليس تشخيصاً طبياً.';
+
+  @override
+  String resultSymptomCluster(int n) {
+    return 'العرض $n';
+  }
+
+  @override
+  String get resultCareTeamTitle => 'فريق الرعاية';
+
+  @override
+  String get resultAlertSent => 'تم إرسال تنبيه إلى فريق الرعاية';
+
+  @override
+  String get resultAlertSeen => 'راجعه فريق الرعاية';
+
+  @override
+  String get resultLoggedRecord =>
+      'تم الحفظ في سجل الرعاية — يُراجع خلال المتابعة الدورية.';
+
+  @override
+  String get resultNextCheckinTitle => 'التسجيل القادم';
+
+  @override
+  String get planTitleGreen => 'خطة العافية لليوم';
+
+  @override
+  String get planTitleYellow => 'خطوات الرعاية الذاتية الموصى بها';
+
+  @override
+  String get planTitleOrange => 'خطة الرعاية الفورية';
+
+  @override
+  String get planTitleRed => 'خطوات الطوارئ';
+
+  @override
+  String stepsCount(int n) {
+    return '$n خطوات';
+  }
+
+  @override
+  String get planG1T => 'هدف الترطيب اليومي';
+
+  @override
+  String get planG1B => 'اشرب لترين على الأقل من الماء أو السوائل خلال اليوم.';
+
+  @override
+  String get planG2T => 'الدواء في موعده';
+
+  @override
+  String get planG2B => 'استمر في تناول الأدوية الموصوفة في مواعيدها.';
+
+  @override
+  String get planG3T => 'حركة خفيفة وراحة';
+
+  @override
+  String get planG3B => 'قم بمشي خفيف قصير واسترح عندما يحتاج الجسم.';
+
+  @override
+  String get planY1T => 'السوائل والوجبات الصغيرة';
+
+  @override
+  String get planY1B =>
+      'اشرب كميات صغيرة من الماء أو المرق الصافي وتناول وجبات خفيفة.';
+
+  @override
+  String get planY2T => 'راحة كافية';
+
+  @override
+  String get planY2B =>
+      'خصص فترات راحة من 20 إلى 30 دقيقة بين الأنشطة اليومية.';
+
+  @override
+  String get planY3T => 'تابع الأعراض';
+
+  @override
+  String get planY3B => 'أرسل تسجيلاً جديداً إذا تغير أي شيء أو ساءت الحالة.';
+
+  @override
+  String get planO1T => 'تواصل مع فريق الرعاية';
+
+  @override
+  String get planO1B =>
+      'تم تنبيه فريق الرعاية. توقع اتصالاً وأبقِ هاتفك قريباً.';
+
+  @override
+  String get planO2T => 'اتبع الوصفات الطبية';
+
+  @override
+  String get planO2B => 'تناول فقط الأدوية التي وصفها طبيبك لهذه الأعراض.';
+
+  @override
+  String get planO3T => 'استمر في المتابعة';
+
+  @override
+  String get planO3B =>
+      'إذا ساءت الأعراض، أرسل تسجيلاً جديداً أو استخدم زر الطوارئ.';
+
+  @override
+  String get planR1T => 'توجه إلى الطوارئ الآن';
+
+  @override
+  String get planR1B => 'توجه إلى أقرب قسم طوارئ أو اتصل بالإسعاف. لا تنتظر.';
+
+  @override
+  String get planR2T => 'أحضر تفاصيل علاجك';
+
+  @override
+  String get planR2B =>
+      'أحضر قائمة أدويتك وأخبر الفريق الطبي أنك تتلقى علاجاً كيماوياً.';
+
+  @override
+  String get planR3T => 'أبقِ هاتفك مفتوحاً';
+
+  @override
+  String get planR3B => 'تم تنبيه فريق الرعاية وقد يتصلون بك.';
+
+  @override
+  String get callCareTeam => 'اتصل بفريق الرعاية';
+
+  @override
+  String callEmergency(String number) {
+    return 'اتصل بالطوارئ ($number)';
+  }
+
+  @override
+  String get safetyNoteTitle => 'تنبيه السلامة';
+
+  @override
+  String get safetyNoteBody =>
+      'إذا ساءت الأعراض فجأة، اتصل بفريق الرعاية أو استخدم زر الطوارئ في أي وقت.';
+
+  @override
+  String get cgBrand => 'رقيب للرعاية';
+
+  @override
+  String get cgTitleGreen => 'لا توجد حالة مقلقة';
+
+  @override
+  String get cgTitleYellow => 'تم تسجيل أعراض خفيفة';
+
+  @override
+  String get cgTitleOrange => 'تم رصد خطورة مرتفعة';
+
+  @override
+  String get cgTitleRed => 'تم رصد حالة حرجة';
+
+  @override
+  String get cgTitleMissing => 'تسجيل اليوم مفقود';
+
+  @override
+  String cgMissingBody(String name) {
+    return 'لم يتم إرسال تسجيل اليوم لـ $name بعد.';
+  }
+
+  @override
+  String cgLastCheckin(String time) {
+    return 'آخر تسجيل: $time';
+  }
+
+  @override
+  String get cgNoCheckinYet => 'لا توجد تسجيلات بعد';
+
+  @override
+  String get cgActionGreen => 'استمر في المتابعة الروتينية.';
+
+  @override
+  String get cgActionYellow => 'استمر في المتابعة وراجع آخر تسجيل.';
+
+  @override
+  String get cgActionOrange => 'تم تنبيه فريق الرعاية — مطلوب متابعة.';
+
+  @override
+  String get cgActionRed => 'مطلوب تدخل فوري — انقل المريض إلى الطوارئ الآن.';
+
+  @override
+  String get cgEnterOnBehalf => 'إدخال تسجيل اليوم نيابة عن المريض';
+
+  @override
+  String get cgViewDetails => 'عرض تفاصيل التسجيل';
+
+  @override
+  String get cgOpenAlert => 'عرض تفاصيل التنبيه';
+
+  @override
+  String cgCallName(String name) {
+    return 'اتصل بـ $name';
+  }
+
+  @override
+  String get cgPatientPhone => 'هاتف المريض';
+
+  @override
+  String get cgContactsTitle => 'جهات اتصال فريق الرعاية';
+
+  @override
+  String cgActiveAlerts(int n) {
+    return '$n نشط';
+  }
+
+  @override
+  String get cgActiveAlertsSub => 'تنبيهات لم تُراجع';
+
+  @override
+  String get cgNoActiveAlerts => 'لا توجد تنبيهات نشطة';
+
+  @override
+  String get cgCurrentMeds => 'الدواء الحالي';
+
+  @override
+  String get cgSymptomsTile => 'الأعراض';
+
+  @override
+  String get cgGradeTile => 'أعلى درجة';
+
+  @override
+  String get cgAlertTile => 'التنبيه';
+
+  @override
+  String get cgAlertNone => 'لا يوجد';
+
+  @override
+  String get cgAlertSent => 'أُرسل';
+
+  @override
+  String get cgAlertSeen => 'تمت المراجعة';
+
+  @override
+  String get cgSos => 'طوارئ - تنبيه فريق الرعاية';
+
+  @override
+  String cgChemoCycle(int cycle, int day) {
+    return 'العلاج الكيماوي: الدورة $cycle • اليوم $day';
+  }
+
+  @override
+  String get cgResultBodyGreen =>
+      'آخر تسجيل للمريض لا يُظهر أعراضاً مقلقة. استمر في المتابعة الروتينية.';
+
+  @override
+  String get cgResultBodyYellow =>
+      'آخر تسجيل للمريض يُظهر أعراضاً خفيفة تحتاج إلى متابعة مستمرة.';
+
+  @override
+  String get cgResultBodyOrange =>
+      'آخر تسجيل للمريض يُظهر مستوى خطورة مرتفعاً يتطلب متابعة طبية سريعة.';
+
+  @override
+  String get cgResultBodyRed =>
+      'آخر تسجيل للمريض يتضمن علامة تحذيرية. انقل المريض إلى الطوارئ الآن.';
+
+  @override
+  String get cgActionsTitle => 'الإجراءات الموصى بها';
+
+  @override
+  String get cgBackHome => 'العودة إلى صفحة مقدم الرعاية';
+
+  @override
+  String get navAlerts => 'التنبيهات';
+
+  @override
+  String get alertsTitle => 'التنبيهات';
+
+  @override
+  String get alertsEmpty => 'لا توجد تنبيهات خلال آخر 30 يوماً.';
+
+  @override
+  String get alertUrgentLabel => 'تنبيه عاجل';
+
+  @override
+  String get alertHighLabel => 'تنبيه مرتفع';
+
+  @override
+  String get alertReviewed => 'راجعه فريق الرعاية';
+
+  @override
+  String get alertWaiting => 'بانتظار مراجعة فريق الرعاية';
+
+  @override
+  String get medsTitle => 'الأدوية';
+
+  @override
+  String get medsEmpty => 'لا توجد أدوية نشطة مسجلة.';
+
+  @override
+  String get medsManagedNote => 'يدير فريق الرعاية قائمة الأدوية.';
+
+  @override
+  String get meTitle => 'حسابي';
+
+  @override
+  String get meRoleCaregiver => 'مقدم رعاية';
+
+  @override
+  String get meHospital => 'المستشفى';
+
+  @override
+  String get mePatient => 'المريض';
+
+  @override
+  String get meLanguage => 'اللغة';
+
+  @override
+  String get loadError =>
+      'تعذر تحميل البيانات. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get relSpouse => 'الزوج/الزوجة';
+
+  @override
+  String get relSon => 'الابن';
+
+  @override
+  String get relDaughter => 'الابنة';
+
+  @override
+  String get relMother => 'الأم';
+
+  @override
+  String get relFather => 'الأب';
+
+  @override
+  String get relSibling => 'الأخ/الأخت';
+
+  @override
+  String get relRelative => 'قريب';
+
+  @override
+  String get relFriend => 'صديق';
+
+  @override
+  String get relOther => 'أخرى';
+
+  @override
+  String get cgRelationshipLabel => 'صلة القرابة';
+
+  @override
+  String get cgPrimaryCaregiver => 'مقدم الرعاية الأساسي';
+
+  @override
+  String get cgYouArePrimary => 'أنت مقدم الرعاية الأساسي';
+
+  @override
+  String get yesLabel => 'نعم';
+
+  @override
+  String get noLabel => 'لا';
+
+  @override
+  String get reportedByPatient => 'أرسله المريض';
+
+  @override
+  String reportedByCaregiver(String name) {
+    return 'أرسله $name';
+  }
+
+  @override
+  String reportedByCaregiverRel(String name, String relationship) {
+    return 'أرسله $name ($relationship)';
+  }
+
+  @override
+  String cgCaregiverLabelRel(String name, String relationship) {
+    return 'مقدم الرعاية: $name ($relationship)';
+  }
+
+  @override
+  String get cgMyPatientsTitle => 'مرضاي';
+
+  @override
+  String cgMyPatientsCount(int count) {
+    return 'مرضاي ($count)';
+  }
+
+  @override
+  String get cgPickerSubtitle =>
+      'اختر المريض الذي تريد متابعة تسجيلاته وتنبيهاته.';
+
+  @override
+  String get cgSwitchPatient => 'تبديل';
+
+  @override
+  String cgLookingAfter(int count) {
+    return 'أنت تتابع $count مرضى';
+  }
+
+  @override
+  String cgOthersNeedAttention(int count) {
+    return '$count من المرضى الآخرين بحاجة إلى متابعة';
+  }
+
+  @override
+  String cgAlertsBadge(int count) {
+    return '$count تنبيهات';
+  }
+
+  @override
+  String get cgNoLongerAssigned =>
+      'لم تعد مسؤولاً عن هذا المريض. تم تحديث قائمة مرضاك.';
+
+  @override
+  String get profilePrimaryCaregiver => 'مقدم الرعاية الأساسي';
 }

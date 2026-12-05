@@ -10,12 +10,17 @@ class OncologyProtocolCard extends StatelessWidget {
   final String monitoringStatus;
   final String regimen;
 
+  /// Text of the small status pill (e.g. "Active"). Defaults to l.profileActiveStatus.
+  /// Filled from the chemotherapy record's treatmentStatus (Active / Completed / On Hold).
+  final String? statusLabel;
+
   const OncologyProtocolCard({
     super.key,
     required this.protocol,
     required this.cycleTimeline,
     required this.monitoringStatus,
     required this.regimen,
+    this.statusLabel,
   });
 
   @override
@@ -59,7 +64,7 @@ class OncologyProtocolCard extends StatelessWidget {
                     ),
                     const SizedBox(width: 5),
                     Text(
-                      l.profileActiveStatus,
+                      statusLabel ?? l.profileActiveStatus,
                       style: AppStyles.jakartaBoldCharcoal14.copyWith(
                         fontSize: 11,
                         letterSpacing: 0,

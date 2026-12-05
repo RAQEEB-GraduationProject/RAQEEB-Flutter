@@ -12,6 +12,12 @@ import 'package:raqeeb/ui/home_screen/widgets/medication_card.dart';
 import 'package:raqeeb/ui/sos_screens/sos_confirmation_screen.dart';
 import 'package:raqeeb/ui/sos_screens/widgets/sos_button.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/utils/session_guard.dart';
+import '../../data/models/patient_profile.dart';
+import '../../services/api_exception.dart';
+import '../../services/auth_service.dart';
+import '../../services/checkin_service.dart';
+import '../../services/patient_service.dart';
 
 class HomeScreen extends StatefulWidget {
   // Asks the shell to switch to the Profile tab.
@@ -37,6 +43,45 @@ class _HomeScreenState extends State<HomeScreen> {
   bool _checkinDone = false;
   DoseStatus _tamoxifen = DoseStatus.pending;
   List<AppNotification> _notifications = sampleNotifications;
+
+  // --- Real data from the backend ---
+  String? _firstName; // from login (fullName / userName)
+  PatientProfile? _profile; // care team (GET /api/Patients/{id}/overview)
+
+  @override
+  void initState() {
+    super.initState();
+    _loadFromBackend();
+  }
+
+  Future<void> _loadFromBackend() async {
+    final name = await AuthService().fullName;
+    if (mounted && name != null && name.trim().isNotEmpty) {
+      setState(() => _firstName = name.trim().split(RegExp(r'\s+')).first);
+    }
+    await _refreshCheckinStatus();
+    try {
+      final profile = await PatientService().getProfile();
+      if (mounted) setState(() => _profile = profile);
+    } on UnauthorizedException {
+      if (mounted) goToLogin(context);
+    } catch (_) {
+      // Home still works with the default texts if the profile cannot be loaded.
+    }
+  }
+
+  /// "Completed" if the backend already has a check-in for today
+  /// (GET /api/Patients/{patientId}/checkins?days=1).
+  Future<void> _refreshCheckinStatus() async {
+    try {
+      final done = await CheckInService().hasCheckInToday();
+      if (mounted && done) setState(() => _checkinDone = true);
+    } on UnauthorizedException {
+      if (mounted) goToLogin(context);
+    } catch (_) {
+      // Keep the current status (e.g. no internet).
+    }
+  }
 
   int get _medsTaken =>
       _morningDosesTaken + (_tamoxifen == DoseStatus.taken ? 1 : 0);
@@ -72,8 +117,11 @@ class _HomeScreenState extends State<HomeScreen> {
       CheckinSymptomsScreen.route,
       arguments: _mood,
     );
-    // The flow pops with `true` once the whole check-in is submitted.
-    if (done == true && mounted) setState(() => _checkinDone = true);
+    // `true` = "I feel fine" (nothing sent). After a real check-in the result screen
+    // returns here and the status is read again from the backend.
+    if (!mounted) return;
+    if (done == true) setState(() => _checkinDone = true);
+    await _refreshCheckinStatus();
   }
 
   // The notifications screen returns the updated list (read / removed),
@@ -113,18 +161,22 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     ];
 
+    // Care team from the backend (overview.careTeam). Before it loads, the design
+    // texts are shown; if nobody is assigned, "Not assigned".
+    // TODO(mobile team): onCallTap can use doctor.phoneNumber / nurse.phoneNumber (url_launcher).
+    final profile = _profile;
     final careTeam = [
       CareTeamMember(
-        name: l.careTeamDoctorName,
+        name: profile == null ? l.careTeamDoctorName : (profile.doctor?.displayName ?? l.notAssigned),
         role: l.careTeamDoctorRole,
-        initials: 'KA',
+        initials: profile == null ? 'KA' : _initials(profile.doctor?.displayName),
         avatarColor: AppColors.tealBg,
         accentColor: AppColors.tealAccent,
       ),
       CareTeamMember(
-        name: l.careTeamNurseName,
+        name: profile == null ? l.careTeamNurseName : (profile.nurse?.displayName ?? l.notAssigned),
         role: l.careTeamNurseRole,
-        initials: 'SN',
+        initials: profile == null ? 'SN' : _initials(profile.nurse?.displayName),
         avatarColor: AppColors.softLavender,
         accentColor: AppColors.violetAccent,
       ),
@@ -138,7 +190,9 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Column(
             children: [
               HomeHeader(
-                name: l.homePatientName,
+                name: _firstName ?? l.homePatientName,
+                // TODO(mobile team): homeSubtitle ("Cycle 3 • Day 5 ...") can use
+                // _profile?.chemotherapy (currentCycle, currentCycleDay, protocolName).
                 subtitle: l.homeSubtitle,
                 hasUnreadNotifications: _hasUnreadNotifications,
                 onBellTap: _openNotifications,
@@ -202,5 +256,13 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
     );
+  }
+
+  static String _initials(String? name) {
+    if (name == null || name.trim().isEmpty) return '?';
+    final parts = name.trim().split(RegExp(r'\s+'));
+    final first = parts.first.substring(0, 1);
+    final last = parts.length > 1 ? parts.last.substring(0, 1) : '';
+    return (first + last).toUpperCase();
   }
 }

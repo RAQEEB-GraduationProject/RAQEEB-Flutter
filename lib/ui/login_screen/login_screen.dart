@@ -7,6 +7,7 @@ import 'package:raqeeb/ui/login_screen/widgets/cutom_text_field.dart';
 import 'package:raqeeb/ui/login_screen/widgets/logo.dart';
 import 'package:raqeeb/ui/login_screen/widgets/role_card.dart';
 import 'package:raqeeb/ui/main_shell/main_shell.dart';
+import 'package:raqeeb/ui/caregiver/caregiver_shell.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_styles.dart';
@@ -55,9 +56,10 @@ class _LoginScreenState extends State<LoginScreen> {
     setState(() => _loading = false);
 
     if (error == null) {
+      // Patient → patient app. Caregiver → caregiver app (Home / Alerts / Meds / Me).
       Navigator.pushReplacementNamed(
         context,
-        MainShell.route,
+        _role == UserRole.caregiver ? CaregiverShell.route : MainShell.route,
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(

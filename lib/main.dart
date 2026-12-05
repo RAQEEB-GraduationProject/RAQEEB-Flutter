@@ -9,6 +9,8 @@ import 'l10n/app_localizations.dart';
 
 
 import 'package:raqeeb/ui/checkin_screen/checkin_symptoms_screen.dart';
+import 'package:raqeeb/ui/checkin_screen/checkin_flow.dart';
+import 'package:raqeeb/ui/caregiver/caregiver_shell.dart';
 import 'package:raqeeb/ui/checkin_analysis_screen/checkin_analysis_screen.dart';
 import 'package:raqeeb/ui/notifications_screen/notifications_screen.dart';
 import 'package:raqeeb/ui/splash_screen/splash_screen.dart';
@@ -54,12 +56,16 @@ class _MyAppState extends State<MyApp> {
         SplashScreen.route: (_) => const SplashScreen(),
         LoginScreen.route: (_) => const LoginScreen(),
         MainShell.route: (_) => const MainShell(),
+        // Caregiver app (login with the "Caregiver" role).
+        CaregiverShell.route: (_) => const CaregiverShell(),
         SosConfirmationScreen.route: (_) => const SosConfirmationScreen(),
         SosSentScreen.route: (_) => const SosSentScreen(),
         SettingsScreen.route: (_) => const SettingsScreen(),
+        // Patient Home passes the picked Mood; the caregiver home passes a CheckinFlow (on behalf).
         CheckinSymptomsScreen.route: (context) {
-          final mood = ModalRoute.of(context)?.settings.arguments as Mood?;
-          return CheckinSymptomsScreen(mood: mood);
+          final args = ModalRoute.of(context)?.settings.arguments;
+          if (args is CheckinFlow) return CheckinSymptomsScreen(flow: args);
+          return CheckinSymptomsScreen(mood: args is Mood ? args : null);
         },
         CheckinAnalysisScreen.route: (_) => const CheckinAnalysisScreen(),
         NotificationsScreen.route: (context) {

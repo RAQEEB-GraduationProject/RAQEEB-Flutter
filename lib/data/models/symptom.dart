@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../l10n/app_localizations.dart';
+import 'symptom_definition.dart';
 
 enum SymptomCategory { digestive, general, painNeuro }
 
@@ -17,9 +18,15 @@ extension SymptomCategoryX on SymptomCategory {
       };
 }
 
+/// UI model of one symptom card on the check-in screen.
+///
+/// Built from the backend (GET /api/Symptoms) with [Symptom.fromDefinition] –
+/// the old hard-coded placeholder list was removed so the app always shows the
+/// symptoms the backend can grade (codes must match, otherwise POST returns 400).
 class Symptom {
-  final String id;
-  final String name;
+  final String id; // = backend symptom "code" (e.g. "nausea")
+  final String name; // English name
+  final String? nameAr; // Arabic name from the API
   final String description;
   final IconData icon;
   final SymptomCategory category;
@@ -30,19 +37,36 @@ class Symptom {
     required this.description,
     required this.icon,
     required this.category,
+    this.nameAr,
   });
 
-  String nameLocalized(AppLocalizations l) => switch (id) {
-        'nausea' => l.symptomNauseaName,
-        'fatigue' => l.symptomFatigueName,
-        'vomiting' => l.symptomVomitingName,
-        'shortness_of_breath' => l.symptomShortnessBreathName,
-        'numbness' => l.symptomNumbnessName,
-        'fever' => l.symptomFeverName,
-        'diarrhea' => l.symptomDiarrheaName,
-        'headache' => l.symptomHeadacheName,
-        _ => name,
-      };
+  /// Card for a backend symptom. The backend has no description text, so known
+  /// codes reuse the app's translated descriptions and others show the category.
+  factory Symptom.fromDefinition(SymptomDefinition d) => Symptom(
+        id: d.code,
+        name: d.nameEn,
+        nameAr: d.nameAr,
+        description: d.category,
+        icon: iconForSymptomCode(d.code),
+        category: categoryFromApi(d.category),
+      );
+
+  String nameLocalized(AppLocalizations l) {
+    if (nameAr != null) {
+      return l.localeName.startsWith('ar') && nameAr!.isNotEmpty ? nameAr! : name;
+    }
+    return switch (id) {
+      'nausea' => l.symptomNauseaName,
+      'fatigue' => l.symptomFatigueName,
+      'vomiting' => l.symptomVomitingName,
+      'shortness_of_breath' => l.symptomShortnessBreathName,
+      'numbness' => l.symptomNumbnessName,
+      'fever' => l.symptomFeverName,
+      'diarrhea' => l.symptomDiarrheaName,
+      'headache' => l.symptomHeadacheName,
+      _ => name,
+    };
+  }
 
   String descriptionLocalized(AppLocalizations l) => switch (id) {
         'nausea' => l.symptomNauseaDesc,
@@ -53,67 +77,27 @@ class Symptom {
         'fever' => l.symptomFeverDesc,
         'diarrhea' => l.symptomDiarrheaDesc,
         'headache' => l.symptomHeadacheDesc,
-        _ => description,
+        _ => category.labelLocalized(l),
       };
 }
 
-// Placeholder list until the backend / repository exists.
-const List<Symptom> allSymptoms = [
-  Symptom(
-    id: 'nausea',
-    name: 'Nausea',
-    description: 'Feeling sick to your stomach',
-    icon: Icons.sick_outlined,
-    category: SymptomCategory.digestive,
-  ),
-  Symptom(
-    id: 'fatigue',
-    name: 'Fatigue',
-    description: 'Unusual tiredness',
-    icon: Icons.battery_2_bar_rounded,
-    category: SymptomCategory.general,
-  ),
-  Symptom(
-    id: 'vomiting',
-    name: 'Vomiting',
-    description: 'Throwing up',
-    icon: Icons.stars_outlined,
-    category: SymptomCategory.digestive,
-  ),
-  Symptom(
-    id: 'shortness_of_breath',
-    name: 'Shortness of Breath',
-    description: 'Difficulty breathing',
-    icon: Icons.air_rounded,
-    category: SymptomCategory.general,
-  ),
-  Symptom(
-    id: 'numbness',
-    name: 'Numbness & Tingling',
-    description: 'Pins and needles in fingers or toes',
-    icon: Icons.fingerprint_rounded,
-    category: SymptomCategory.painNeuro,
-  ),
-  Symptom(
-    id: 'fever',
-    name: 'Fever & Shivers',
-    description: 'Feeling hot or having chills',
-    icon: Icons.device_thermostat_rounded,
-    category: SymptomCategory.general,
-  ),
-  // The design shows "All (8)" but only 5 cards, so these 2 are placeholders.
-  Symptom(
-    id: 'diarrhea',
-    name: 'Diarrhea',
-    description: 'Loose or watery stools',
-    icon: Icons.water_drop_outlined,
-    category: SymptomCategory.digestive,
-  ),
-  Symptom(
-    id: 'headache',
-    name: 'Headache',
-    description: 'Pain or pressure in your head',
-    icon: Icons.psychology_alt_outlined,
-    category: SymptomCategory.painNeuro,
-  ),
-];
+/// Backend category text → chip category. Unknown categories go to "General".
+SymptomCategory categoryFromApi(String category) {
+  final c = category.toLowerCase();
+  if (c.contains('digest')) return SymptomCategory.digestive;
+  if (c.contains('pain') || c.contains('neuro')) return SymptomCategory.painNeuro;
+  return SymptomCategory.general;
+}
+
+/// Icon per backend symptom code. New codes from the backend get a default icon.
+IconData iconForSymptomCode(String code) => switch (code) {
+      'nausea' => Icons.sick_outlined,
+      'fatigue' => Icons.battery_2_bar_rounded,
+      'vomiting' => Icons.stars_outlined,
+      'numbness' => Icons.fingerprint_rounded,
+      'diarrhea' => Icons.water_drop_outlined,
+      'fever' => Icons.device_thermostat_rounded,
+      'headache' => Icons.psychology_alt_outlined,
+      'shortness_of_breath' => Icons.air_rounded,
+      _ => Icons.healing_outlined,
+    };

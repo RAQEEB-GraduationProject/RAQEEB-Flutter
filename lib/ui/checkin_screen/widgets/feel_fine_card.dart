@@ -8,14 +8,18 @@ class FeelFineCard extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
-  const FeelFineCard({super.key, required this.selected, required this.onTap});
+  /// Custom title, e.g. "Fatima feels fine" in the caregiver check-in. Defaults to l.feelFineTitle.
+  final String? title;
+
+  const FeelFineCard({super.key, required this.selected, required this.onTap, this.title});
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
 
+    // Selected = lime card with a dark check (design M-04 "I Feel Fine State").
     return Material(
-      color: AppColors.surface,
+      color: selected ? AppColors.limeGreen : AppColors.surface,
       borderRadius: BorderRadius.circular(20),
       child: InkWell(
         borderRadius: BorderRadius.circular(20),
@@ -25,7 +29,7 @@ class FeelFineCard extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
-              color: selected ? AppColors.softPink : AppColors.trackGrey,
+              color: selected ? AppColors.limeGreen : AppColors.trackGrey,
               width: selected ? 2 : 1,
             ),
           ),
@@ -34,8 +38,8 @@ class FeelFineCard extends StatelessWidget {
               Container(
                 width: 44,
                 height: 44,
-                decoration: const BoxDecoration(
-                  color: AppColors.tealBg,
+                decoration: BoxDecoration(
+                  color: selected ? AppColors.surface : AppColors.tealBg,
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(
@@ -50,7 +54,7 @@ class FeelFineCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      l.feelFineTitle,
+                      title ?? l.feelFineTitle,
                       style: AppStyles.jakartaBoldCharcoal14.copyWith(
                         fontSize: 15,
                         letterSpacing: 0,
@@ -68,7 +72,17 @@ class FeelFineCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              SelectIndicator(selected: selected),
+              selected
+                  ? Container(
+                      width: 28,
+                      height: 28,
+                      decoration: const BoxDecoration(
+                        color: AppColors.charcoal,
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(Icons.check_rounded, size: 18, color: AppColors.surface),
+                    )
+                  : const SelectIndicator(selected: false),
             ],
           ),
         ),

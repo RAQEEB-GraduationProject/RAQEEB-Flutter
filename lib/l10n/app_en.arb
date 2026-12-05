@@ -1,19 +1,18 @@
 {
   "@@locale": "en",
-
   "appName": "RAQEEB",
   "comingSoon": "{title} – coming soon",
   "@comingSoon": {
     "placeholders": {
-      "title": { "type": "String" }
+      "title": {
+        "type": "String"
+      }
     }
   },
-
   "navHome": "Home",
   "navStates": "States",
   "navMeds": "Meds",
   "navMe": "Me",
-
   "login": "login",
   "loginWelcomeTitle": "Welcome to RAQEEB",
   "loginWelcomeSubtitle": "Your care, always connected.",
@@ -31,11 +30,12 @@
   "loginRememberMe": "Remember me",
   "loginForgotPassword": "Forgot Password?",
   "loginButton": "LOGIN",
-
   "homeHelloGreeting": "Hello, {name}",
   "@homeHelloGreeting": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "homePatientName": "Fatima",
@@ -44,7 +44,9 @@
   "dailyWordDay": "Day {day}",
   "@dailyWordDay": {
     "placeholders": {
-      "day": { "type": "int" }
+      "day": {
+        "type": "int"
+      }
     }
   },
   "dailyWordQuote": "Take things one step at a time. You're doing your best, and every small step matters. Be kind to yourself today.",
@@ -59,7 +61,9 @@
   "checkinStatusNotCompleted": "NOT COMPLETED • DUE {dueTime}",
   "@checkinStatusNotCompleted": {
     "placeholders": {
-      "dueTime": { "type": "String" }
+      "dueTime": {
+        "type": "String"
+      }
     }
   },
   "eveningCheckinCompletedButton": "Check-in Completed",
@@ -68,9 +72,15 @@
   "careJourneyProgress": "{completed} of {total} ({percent}%)",
   "@careJourneyProgress": {
     "placeholders": {
-      "completed": { "type": "int" },
-      "total": { "type": "int" },
-      "percent": { "type": "int" }
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
     }
   },
   "journeyCheckinDone": "Check-in: Done",
@@ -78,8 +88,12 @@
   "journeyMedsTaken": "Meds: {taken}/{total} Taken",
   "@journeyMedsTaken": {
     "placeholders": {
-      "taken": { "type": "int" },
-      "total": { "type": "int" }
+      "taken": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
   "journeyHydrationOnTrack": "Hydration: On Track",
@@ -106,20 +120,27 @@
   "careTeamNurseName": "Sarah N.",
   "careTeamNurseRole": "Nurse",
   "sosAlertButton": "SOS – ALERT MY CARE TEAM",
-
   "checkinHeaderTitle": "Symptom Check",
   "checkinStepProgress": "Step {step} of {totalSteps} • {title}",
   "@checkinStepProgress": {
     "placeholders": {
-      "step": { "type": "int" },
-      "totalSteps": { "type": "int" },
-      "title": { "type": "String" }
+      "step": {
+        "type": "int"
+      },
+      "totalSteps": {
+        "type": "int"
+      },
+      "title": {
+        "type": "String"
+      }
     }
   },
   "checkinPercentDone": "{percent}% Done",
   "@checkinPercentDone": {
     "placeholders": {
-      "percent": { "type": "int" }
+      "percent": {
+        "type": "int"
+      }
     }
   },
   "checkinFeelingTitle": "How are you feeling now?",
@@ -130,7 +151,9 @@
   "symptomCategoryAll": "All ({count})",
   "@symptomCategoryAll": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "symptomCategoryDigestive": "Digestive",
@@ -143,12 +166,13 @@
   "checkinSummarySelected": "{count, plural, =1{1 symptom selected} other{{count} symptoms selected}}",
   "@checkinSummarySelected": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
-  "checkinContinueButton": "Continue to Severity (Step 2)",
+  "checkinContinueButton": "Continue to Follow-up Questions (Step 2)",
   "checkinBackHomeButton": "Back to Home",
-
   "symptomNauseaName": "Nausea",
   "symptomNauseaDesc": "Feeling sick to your stomach",
   "symptomFatigueName": "Fatigue",
@@ -165,7 +189,6 @@
   "symptomDiarrheaDesc": "Loose or watery stools",
   "symptomHeadacheName": "Headache",
   "symptomHeadacheDesc": "Pain or pressure in your head",
-
   "notificationsTitle": "Notifications",
   "notificationsMarkAllRead": "Mark all read",
   "notificationsFilterAll": "All",
@@ -178,12 +201,13 @@
   "notificationOpensScreen": "Opens {screen}",
   "@notificationOpensScreen": {
     "placeholders": {
-      "screen": { "type": "String" }
+      "screen": {
+        "type": "String"
+      }
     }
   },
   "alertGuaranteeTitle": "Patient Alert Guarantee",
   "alertGuaranteeBody": "Urgent clinical alerts deliver immediate high-priority push notifications and automated emergency SMS even if Do-Not-Disturb is active.",
-
   "notifTagActionRequired": "ACTION REQUIRED",
   "notifMeta1": "10m ago • Oncology Care Plan",
   "notifTitle1": "Medication Due: Ondansetron 8mg",
@@ -202,9 +226,8 @@
   "notifTagArchivedRoutine": "ARCHIVED ROUTINE",
   "notifMeta4": "Sep 28 • 8:05 AM",
   "notifTitle4": "Daily Morning Check-in",
-  "notifBody4": "Your scheduled 8:00 AM check-in was logged. Vitals and symptoms archived in your health history.",
+  "notifBody4": "Your scheduled 8:00 AM check-in was logged. Symptoms and answers archived in your health history.",
   "notifAction4": "View Check-in",
-
   "profileCarePlatform": "Care Platform",
   "profileBadgeText": "Verified Patient ID #RQ-882109 • Active Clinical Enrollment",
   "profileActiveProtocolTitle": "Active Oncology Protocol",
@@ -229,7 +252,6 @@
   "profileCareCoordinator": "Care Coordinator",
   "profileCoordinatorValue": "SN Sarah N. (Oncology Nurse)",
   "profileDossierFooterNote": "Personal and medical information is managed exclusively by your oncology hospital care team. Contact your clinic coordinator for administrative updates.",
-
   "settingsTitle": "Settings",
   "settingsCareJourneyStatus": "Care Journey active • Bahya",
   "settingsSynced": "Synced",
@@ -258,7 +280,6 @@
   "settingsAboutSubtitle": "v2.4.1 • Bahya",
   "settingsLogOut": "Log Out",
   "settingsLogOutFootnote": "Logging out requires your Patient ID to sign back in.",
-
   "langSheetTitle": "Select Language / اختر اللغة",
   "langSheetSubtitle": "Choose your preferred language for the interface and audio guidance.",
   "langEnglishName": "English",
@@ -274,17 +295,15 @@
   "langInfoBanner": "Switching language adapts text alignment, symptom voice assistance, and oncology CTCAE question guidelines seamlessly without losing ongoing check-in data.",
   "langApply": "Apply Language • تطبيق",
   "langCancel": "Cancel • إلغاء",
-
   "logoutTitle": "Log Out of RAQEEB?",
   "logoutBody": "Are you sure you want to log out? You will no longer receive ",
   "logoutHighlight": "real-time medication alarms",
   "logoutBodySuffix": " or critical oncology alerts until you sign back in.",
   "logoutPatientAccountPill": "Patient Account",
-  "logoutSyncNote": "Your saved check-ins, vitals history, and symptom logs remain safely synchronized with Bahiya Hospital.",
+  "logoutSyncNote": "Your saved check-ins and symptom logs remain safely synchronized with your hospital.",
   "logoutConfirm": "Yes, Log Out",
   "logoutCancel": "Cancel & Stay Logged In",
   "logoutUrgentLink": "Urgent Medical Questions? Call MOH 937",
-
   "sosConfirmationTitle": "SOS Confirmation",
   "sosConfirmationHeader": "Emergency SOS Confirmation",
   "sosConfirmationQuestion": "Do you need urgent clinical emergency\nassistance right now?",
@@ -300,11 +319,12 @@
   "sosSendEmergencyNow": "SEND EMERGENCY SOS NOW",
   "sosCancelImSafe": "Cancel — I'm Safe",
   "sosCallHospital": "Call Hospital",
-
   "sosSentAt": "Sent at {sentAt}",
   "@sosSentAt": {
     "placeholders": {
-      "sentAt": { "type": "String" }
+      "sentAt": {
+        "type": "String"
+      }
     }
   },
   "sosSentTitle": "SOS Sent",
@@ -323,13 +343,12 @@
   "sosCaregiverStatus": "Phone ringing in background",
   "sosCallHospitalLineNow": "Call Hospital Line Now",
   "sosBackToHome": "Back to Home",
-
   "analysisBrand": "RAQEEB CARE",
   "analysisTitle": "Check In Analysis",
   "analysisHeadline": "Analyzing Your Check-in",
   "analysisSubtitle": "We're reviewing your symptoms and responses to prepare your health assessment. This may take a few moments.",
   "analysisStepSubmittedTitle": "Check-in Submitted",
-  "analysisStepSubmittedSubtitle": "Symptoms and vitals safely recorded",
+  "analysisStepSubmittedSubtitle": "Symptoms and answers safely recorded",
   "analysisStepAnalyzingTitle": "Analyzing Reported Symptoms",
   "analysisStepAnalyzingSubtitle": "Cross-referencing reported severity guidelines",
   "analysisStepPreparingTitle": "Preparing Your Assessment",
@@ -338,5 +357,557 @@
   "analysisStatusInProgress": "In Progress",
   "analysisStatusUpcoming": "Upcoming",
   "analysisSecureNote": "Encrypted & synchronized with Bahiya Hospital Oncology Care Registry",
-  "analysisPleaseWait": "Please wait while we process your information."
+  "analysisPleaseWait": "Please wait while we process your information.",
+  "notAssigned": "Not assigned",
+  "retryButton": "Retry",
+  "profileLoadError": "Could not load your profile. Check your connection and try again.",
+  "profileAgeYears": "{age} Years Old",
+  "@profileAgeYears": {
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "profilePatientIdBadge": "Patient ID #{patientId} • {status}",
+  "@profilePatientIdBadge": {
+    "placeholders": {
+      "patientId": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "profileEnrollmentActive": "Active Clinical Enrollment",
+  "profileEnrollmentInactive": "Inactive Profile",
+  "profileCycleTimelineValue": "Cycle {cycle} of {total} • Day {day}",
+  "@profileCycleTimelineValue": {
+    "placeholders": {
+      "cycle": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "profileNoPatientLinked": "No patient profile is linked to this account yet. Please contact your hospital.",
+  "checkinSymptomsLoadError": "Could not load the symptoms. Check your connection and try again.",
+  "checkinQuestionsTitle": "Symptom Details",
+  "checkinQuestionsSubtitle": "Answer every question for each symptom you selected.",
+  "checkinSymptomOf": "Symptom {current} of {total}",
+  "@checkinSymptomOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "checkinNextSymptom": "Next Symptom",
+  "checkinPreviousSymptom": "Previous",
+  "checkinSendButton": "Send Check-in",
+  "checkinAnswerAllHint": "Answer all questions to continue",
+  "checkinAnsweredCount": "{answered} of {total} answered",
+  "@checkinAnsweredCount": {
+    "placeholders": {
+      "answered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "checkinNumberHint": "Enter a number ({min} – {max})",
+  "@checkinNumberHint": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "checkinNumberInvalid": "Enter a whole number between {min} and {max}",
+  "@checkinNumberInvalid": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "resultTitle": "Check-in Result",
+  "resultThanksTitle": "Thank you, your check-in was sent",
+  "resultThanksBody": "Your care team can see your answers. Keep following your treatment plan.",
+  "resultHighTitle": "Your care team has been informed",
+  "resultHighBody": "Some of your symptoms need attention. Your care team will review them soon.",
+  "resultUrgentTitle": "Please contact your care team now",
+  "resultUrgentBody": "Your answers show a warning sign and your care team has been alerted. If you feel very unwell, use SOS or go to the emergency department.",
+  "resultFeelFineTitle": "Great, no symptoms today",
+  "resultFeelFineBody": "Thank you for checking in. Keep resting and stay hydrated.",
+  "resultSendError": "Could not send your check-in.",
+  "resultSymptomsTitle": "Your symptoms",
+  "resultGradeLabel": "Grade {grade}",
+  "@resultGradeLabel": {
+    "placeholders": {
+      "grade": {
+        "type": "int"
+      }
+    }
+  },
+  "resultUseSos": "Use SOS",
+  "resultBackHome": "Back to Home",
+  "riskLevelNone": "No grade",
+  "riskLevelLow": "Low",
+  "riskLevelModerate": "Moderate",
+  "riskLevelHigh": "High",
+  "riskLevelUrgent": "Urgent",
+  "profileAssignedNurse": "Assigned Nurse",
+  "profileAssignedDoctor": "Assigned Doctor",
+  "checkinCancelReturnHome": "Cancel & Return to Home",
+  "checkinContinueToQuestions": "Continue to Follow-up Questions (Step 2)",
+  "cgFeelingTitle": "How is {name} feeling?",
+  "@cgFeelingTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cgFeelingSubtitle": "Select any symptoms {name} has experienced since the last dose or check-in.",
+  "@cgFeelingSubtitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cgFeelsFineTitle": "{name} feels fine",
+  "@cgFeelsFineTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cgSymptomsSelectedFor": "{count} selected for {name}",
+  "@cgSymptomsSelectedFor": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "severityDetailsFollow": "Severity details will follow",
+  "questionsTitle": "Follow-up Questions",
+  "questionsSymptomTracked": "SYMPTOM {current} OF {total} TRACKED",
+  "@questionsSymptomTracked": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "questionChip": "Q{current} OF {total}",
+  "@questionChip": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "questionsContinue": "Continue",
+  "questionsContinueToReview": "Continue to Final Review",
+  "questionsPreviousStep": "Previous Step",
+  "questionsTipTitle": "Care Companion Tip",
+  "questionsTipBody": "Answer based on how you have felt since your last check-in. There are no wrong answers.",
+  "cgTipTitle": "Care Team Note",
+  "cgTipBody": "Answer based on what {name} told you or what you observed today.",
+  "@cgTipBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cgOnBehalfTitle": "Reporting on behalf of {name}",
+  "@cgOnBehalfTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cgOnBehalfSubtitle": "You are entering the patient's clinical log",
+  "reviewStepTitle": "Final Review",
+  "reviewHeadline": "Review Today's Check-in",
+  "reviewSubtitle": "Please check your symptoms and answers before submitting to your oncology care team.",
+  "cgReviewHeadline": "Review {name}'s Check-in",
+  "@cgReviewHeadline": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cgReviewSubtitle": "Please verify {name}'s reported symptoms and answers before submitting to the care team.",
+  "@cgReviewSubtitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewAfterSubmitTitle": "After you submit",
+  "reviewAfterSubmitBody": "Your check-in will be evaluated under CTCAE rules and routed to {team}.",
+  "@reviewAfterSubmitBody": {
+    "placeholders": {
+      "team": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewCareTeamFallback": "your care team",
+  "reviewAnd": "and",
+  "reviewSummaryTitle": "Check-in Summary",
+  "reviewSummarySymptoms": "Symptoms",
+  "reviewSummaryAnswers": "Answers",
+  "reviewSummaryMood": "Mood",
+  "reviewSummaryTime": "Time",
+  "reviewSummaryNoMood": "Not selected",
+  "reviewReportedSymptoms": "Reported Symptoms",
+  "reviewEdit": "Edit",
+  "reviewTreatmentContext": "Treatment Context",
+  "reviewSubmit": "Submit Daily Check-in",
+  "cgReviewSubmit": "Submit Check-in for {name}",
+  "@cgReviewSubmit": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewSending": "Sending...",
+  "reviewBackToQuestions": "Back to Follow-up Questions",
+  "cgReportingFor": "Reporting for {name}",
+  "@cgReportingFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cgReportingForSubtitle": "You are entering the patient's information.",
+  "cgCaregiverLabel": "Caregiver: {name}",
+  "@cgCaregiverLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cgAuthorized": "Authorized",
+  "activePatient": "Active Patient",
+  "patientMrnShort": "MRN #{mrn}",
+  "@patientMrnShort": {
+    "placeholders": {
+      "mrn": {
+        "type": "String"
+      }
+    }
+  },
+  "patientAgeShort": "Age {age}",
+  "@patientAgeShort": {
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "careTeamRoutingTitle": "Automatic Care Team Routing",
+  "liveChip": "Live",
+  "cgConsent": "By submitting, I confirm that I am authorized to report health details on behalf of {name} and the entries represent the patient's condition today.",
+  "@cgConsent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cgConsentRequired": "Please confirm the authorization first.",
+  "statusGreen": "GREEN • STABLE",
+  "statusYellow": "YELLOW • NEEDS ATTENTION",
+  "statusOrange": "ORANGE • HIGHER RISK",
+  "statusRed": "RED • CRITICAL",
+  "statusMissing": "MISSING CHECK-IN",
+  "statusShortStable": "STABLE",
+  "statusShortAttention": "NEEDS ATTENTION",
+  "statusShortHigh": "HIGH RISK",
+  "statusShortCritical": "CRITICAL",
+  "resultCheckinComplete": "Check-in Complete",
+  "resultHeaderHome": "Home",
+  "resultHeaderEmergency": "Emergency Result",
+  "resultGreenTitle": "Symptoms Look Stable & On Track",
+  "resultGreenBody": "Great job checking in today. Your answers show no concerning pattern. Keep up your routine and stay well hydrated.",
+  "resultYellowTitle": "Mild Symptoms Reported — Self-Care Recommended",
+  "resultYellowBody": "Your symptoms are mild. No escalation is needed now. Follow the self-care steps below and keep monitoring how you feel.",
+  "resultOrangeTitle": "Higher-Risk Symptoms Detected",
+  "resultOrangeBody": "Your answers show a higher-risk symptom pattern under CTCAE rules. Your care team has been alerted automatically.",
+  "resultRedTitle": "Immediate Attention Required",
+  "resultRedBody": "Your answers include a warning sign. Go to the nearest emergency department or call an ambulance now. Your care team has been alerted.",
+  "resultCtcaeFooter": "CTCAE rule-based decision support • Not a medical diagnosis.",
+  "resultSymptomCluster": "SYMPTOM {n}",
+  "@resultSymptomCluster": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "resultCareTeamTitle": "Your Care Team",
+  "resultAlertSent": "Alert sent to your care team",
+  "resultAlertSeen": "Your care team has reviewed it",
+  "resultLoggedRecord": "Logged in the care record — reviewed during regular clinic follow-up.",
+  "resultNextCheckinTitle": "Next Scheduled Check-in",
+  "planTitleGreen": "Today's Wellness Plan",
+  "planTitleYellow": "Recommended Self-Care Steps",
+  "planTitleOrange": "Immediate Care Plan",
+  "planTitleRed": "Emergency Steps",
+  "stepsCount": "{n} Steps",
+  "@stepsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "planG1T": "Daily Hydration Target",
+  "planG1B": "Drink at least 2 liters of water or fluids throughout the day.",
+  "planG2T": "Timely Medication",
+  "planG2B": "Continue the prescribed medicines on schedule.",
+  "planG3T": "Gentle Movement & Rest",
+  "planG3B": "Take short light walks and rest when the body needs it.",
+  "planY1T": "Hydration & Small Meals",
+  "planY1B": "Sip small amounts of water or clear broth; eat bland, light snacks.",
+  "planY2T": "Adequate Rest",
+  "planY2B": "Schedule 20–30 minute rest breaks between daily activities.",
+  "planY3T": "Track Symptoms",
+  "planY3B": "Send a new check-in if anything changes or gets worse.",
+  "planO1T": "Contact the Care Team",
+  "planO1B": "Your care team has been alerted. Expect a call and keep your phone close.",
+  "planO2T": "Follow Your Prescriptions",
+  "planO2B": "Take only the medicines prescribed by your doctor for these symptoms.",
+  "planO3T": "Keep Monitoring",
+  "planO3B": "If symptoms get worse, send a new check-in or use SOS.",
+  "planR1T": "Go to Emergency Now",
+  "planR1B": "Go to the nearest emergency department or call an ambulance. Do not wait.",
+  "planR2T": "Bring Your Treatment Details",
+  "planR2B": "Take your medication list and tell the staff you are on chemotherapy.",
+  "planR3T": "Keep Your Phone On",
+  "planR3B": "Your care team has been alerted and may call you.",
+  "callCareTeam": "Call Care Team",
+  "callEmergency": "Call Emergency ({number})",
+  "@callEmergency": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "safetyNoteTitle": "Safety Note",
+  "safetyNoteBody": "If symptoms get worse unexpectedly, call your care team or use SOS at any time.",
+  "cgBrand": "RAQEEB CARE",
+  "cgTitleGreen": "No concerning condition",
+  "cgTitleYellow": "Mild Symptoms Reported",
+  "cgTitleOrange": "Elevated Risk Detected",
+  "cgTitleRed": "Critical condition identified",
+  "cgTitleMissing": "Today's check-in is missing",
+  "cgMissingBody": "{name} has not sent a check-in today.",
+  "@cgMissingBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cgLastCheckin": "Last check-in: {time}",
+  "@cgLastCheckin": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "cgNoCheckinYet": "No check-ins yet",
+  "cgActionGreen": "Continue routine monitoring.",
+  "cgActionYellow": "Keep monitoring and review the latest check-in.",
+  "cgActionOrange": "Care team alerted — follow-up required.",
+  "cgActionRed": "Immediate action required — take the patient to emergency care now.",
+  "cgEnterOnBehalf": "Enter today's check-in on behalf",
+  "cgViewDetails": "View check-in details",
+  "cgOpenAlert": "Open alert details",
+  "cgCallName": "Call {name}",
+  "@cgCallName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cgPatientPhone": "Patient phone",
+  "cgContactsTitle": "One-touch care team contacts",
+  "cgActiveAlerts": "{n} Active",
+  "@cgActiveAlerts": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "cgActiveAlertsSub": "Unreviewed alerts",
+  "cgNoActiveAlerts": "No active alerts",
+  "cgCurrentMeds": "Current medication",
+  "cgSymptomsTile": "Symptoms",
+  "cgGradeTile": "Highest grade",
+  "cgAlertTile": "Alert",
+  "cgAlertNone": "None",
+  "cgAlertSent": "Sent",
+  "cgAlertSeen": "Reviewed",
+  "cgSos": "SOS - Alert my care team",
+  "cgChemoCycle": "Chemotherapy Cycle {cycle} • Day {day}",
+  "@cgChemoCycle": {
+    "placeholders": {
+      "cycle": {
+        "type": "int"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "cgResultBodyGreen": "The patient's latest check-in shows no concerning symptoms. Continue routine monitoring.",
+  "cgResultBodyYellow": "The patient's latest check-in indicates mild symptoms that need attention and continued monitoring.",
+  "cgResultBodyOrange": "The patient's latest check-in indicates an elevated risk level that requires prompt clinical follow-up.",
+  "cgResultBodyRed": "The patient's latest check-in includes a warning sign. Take the patient to emergency care now.",
+  "cgActionsTitle": "Recommended actions",
+  "cgBackHome": "Back to caregiver home",
+  "navAlerts": "Alerts",
+  "alertsTitle": "Alerts",
+  "alertsEmpty": "No alerts in the last 30 days.",
+  "alertUrgentLabel": "Urgent alert",
+  "alertHighLabel": "High alert",
+  "alertReviewed": "Reviewed by the care team",
+  "alertWaiting": "Waiting for care team review",
+  "medsTitle": "Medications",
+  "medsEmpty": "No active medications recorded.",
+  "medsManagedNote": "Medications are managed by the care team.",
+  "meTitle": "My Account",
+  "meRoleCaregiver": "Caregiver",
+  "meHospital": "Hospital",
+  "mePatient": "Patient",
+  "meLanguage": "Language",
+  "loadError": "Could not load the data. Check your connection and try again.",
+  "relSpouse": "Spouse",
+  "relSon": "Son",
+  "relDaughter": "Daughter",
+  "relMother": "Mother",
+  "relFather": "Father",
+  "relSibling": "Sibling",
+  "relRelative": "Relative",
+  "relFriend": "Friend",
+  "relOther": "Other",
+  "cgRelationshipLabel": "Relationship",
+  "cgPrimaryCaregiver": "Primary caregiver",
+  "cgYouArePrimary": "You are the primary caregiver",
+  "yesLabel": "Yes",
+  "noLabel": "No",
+  "reportedByPatient": "Sent by the patient",
+  "reportedByCaregiver": "Reported by {name}",
+  "@reportedByCaregiver": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reportedByCaregiverRel": "Reported by {name} ({relationship})",
+  "@reportedByCaregiverRel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "relationship": {
+        "type": "String"
+      }
+    }
+  },
+  "cgCaregiverLabelRel": "Caregiver: {name} ({relationship})",
+  "@cgCaregiverLabelRel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "relationship": {
+        "type": "String"
+      }
+    }
+  },
+  "cgMyPatientsTitle": "My patients",
+  "cgMyPatientsCount": "My patients ({count})",
+  "@cgMyPatientsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cgPickerSubtitle": "Choose the patient whose check-ins and alerts you want to see.",
+  "cgSwitchPatient": "Switch",
+  "cgLookingAfter": "You look after {count} patients",
+  "@cgLookingAfter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cgOthersNeedAttention": "{count} other patient(s) need attention",
+  "@cgOthersNeedAttention": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cgAlertsBadge": "{count} alerts",
+  "@cgAlertsBadge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cgNoLongerAssigned": "You are no longer assigned to this patient. Your patient list was updated.",
+  "profilePrimaryCaregiver": "Primary Caregiver"
 }

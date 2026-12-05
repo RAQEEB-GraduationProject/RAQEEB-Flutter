@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:raqeeb/core/theme/app_styles.dart';
 import 'package:raqeeb/l10n/app_localizations.dart';
 import 'package:raqeeb/ui/settings_screen/logout_dialog.dart';
+import 'package:raqeeb/core/utils/session_guard.dart';
+import 'package:raqeeb/services/auth_service.dart';
 
 class SettingsLogoutButton extends StatelessWidget {
   const SettingsLogoutButton({super.key});
@@ -11,12 +13,20 @@ class SettingsLogoutButton extends StatelessWidget {
     final l = AppLocalizations.of(context)!;
     return InkWell(
       borderRadius: BorderRadius.circular(14),
-      onTap: () => showModalBottomSheet(
-        context: context,
-        isScrollControlled: true,
-        backgroundColor: Colors.transparent,
-        builder: (_) => const LogoutDialog(),
-      ),
+      onTap: () async {
+        final confirmed = await showModalBottomSheet<bool>(
+          context: context,
+          isScrollControlled: true,
+          backgroundColor: Colors.transparent,
+          builder: (_) => const LogoutDialog(),
+        );
+        // LogoutDialog pops with true on "Log out": clear the saved token / patient data
+        // and return to the Login screen.
+        if (confirmed == true && context.mounted) {
+          await AuthService().logout();
+          if (context.mounted) goToLogin(context);
+        }
+      },
       child: Container(
         width: double.infinity,
         padding: const EdgeInsets.symmetric(vertical: 16),

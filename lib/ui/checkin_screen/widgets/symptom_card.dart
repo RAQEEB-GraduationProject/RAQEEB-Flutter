@@ -10,18 +10,27 @@ class SymptomCard extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
+  /// Dimmed and not tappable (while "I feel fine" is selected – design M-04).
+  final bool disabled;
+
   const SymptomCard({
     super.key,
     required this.symptom,
     required this.selected,
     required this.onTap,
+    this.disabled = false,
   });
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
 
-    return Material(
+    return IgnorePointer(
+      ignoring: disabled,
+      child: AnimatedOpacity(
+      duration: const Duration(milliseconds: 150),
+      opacity: disabled ? 0.45 : 1,
+      child: Material(
       color: AppColors.surface,
       borderRadius: BorderRadius.circular(20),
       child: InkWell(
@@ -100,6 +109,8 @@ class SymptomCard extends StatelessWidget {
             ],
           ),
         ),
+      ),
+      ),
       ),
     );
   }

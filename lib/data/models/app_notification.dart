@@ -150,7 +150,7 @@ const List<AppNotification> sampleNotifications = [
     meta: 'Sep 28 • 8:05 AM',
     title: 'Daily Morning Check-in',
     body:
-        'Your scheduled 8:00 AM check-in was logged. Vitals and symptoms archived in your health history.',
+        'Your scheduled 8:00 AM check-in was logged. Symptoms and answers archived in your health history.',
     actionLabel: 'View Check-in',
     opensScreen: 'M-14',
     isRead: true,

@@ -1,17 +1,58 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_styles.dart';
+import '../../data/models/check_in.dart';
 import '../../l10n/app_localizations.dart';
+import '../checkin_result_screen/checkin_result_screen.dart';
 import 'widgets/analysis_progress_bar.dart';
 import 'widgets/analysis_steps_card.dart';
 import 'widgets/heart_animation.dart';
 
-/// Shown right after the patient submits the evening check-in, while the
-/// symptoms are being analysed. All animations run on their own, forever.
-class CheckinAnalysisScreen extends StatelessWidget {
+/// Step 3: shown while the check-in is sent and graded by the backend.
+///
+/// [submit] sends POST /api/Patients/{patientId}/checkins (CheckInService.submit).
+/// - Success → replaced by the result screen (step 4) with the graded result.
+/// - Failure → pops with the error, so the questions screen can show it and keep the answers.
+/// The screen stays at least [_minimumTime] so the animation is not just a flash.
+/// Without [submit] (old named route) it only shows the animation, as before.
+class CheckinAnalysisScreen extends StatefulWidget {
   static const String route = '/checkin_analysis';
 
-  const CheckinAnalysisScreen({super.key});
+  final Future<CheckInResult> Function()? submit;
+
+  const CheckinAnalysisScreen({super.key, this.submit});
+
+  @override
+  State<CheckinAnalysisScreen> createState() => _CheckinAnalysisScreenState();
+}
+
+class _CheckinAnalysisScreenState extends State<CheckinAnalysisScreen> {
+  static const _minimumTime = Duration(milliseconds: 1800);
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.submit != null) _run();
+  }
+
+  Future<void> _run() async {
+    try {
+      final results = await Future.wait<Object>([
+        widget.submit!(),
+        Future<Object>.delayed(_minimumTime, () => true),
+      ]);
+      if (!mounted) return;
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (_) => CheckinResultScreen(result: results[0] as CheckInResult),
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      Navigator.pop(context, e); // the questions screen shows the error
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +79,10 @@ class CheckinAnalysisScreen extends StatelessWidget {
       ),
     ];
 
-    return Scaffold(
+    return PopScope(
+      // Do not leave while the check-in is being sent.
+      canPop: widget.submit == null,
+      child: Scaffold(
       backgroundColor: AppColors.blushBackground,
       body: SafeArea(
         child: Column(
@@ -120,6 +164,7 @@ class CheckinAnalysisScreen extends StatelessWidget {
           ],
         ),
       ),
+    ),
     );
   }
 }
