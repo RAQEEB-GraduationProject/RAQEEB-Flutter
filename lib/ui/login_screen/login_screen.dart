@@ -80,7 +80,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Center(child: Logo()),
-                      const SizedBox(height: 20),
+                      const SizedBox(height: 12),
                       Center(
                         child: Text(
                           'Welcome to RAQEEB',
