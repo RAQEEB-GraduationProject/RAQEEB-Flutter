@@ -9,7 +9,7 @@ class SplashScreen extends StatefulWidget {
 
   // Put your two images at these paths (and keep the file names).
   static const String backgroundAsset = 'assets/images/splash_background.png';
-  static const String logoAsset = 'assets/images/splash_logo.png';
+  static const String logoAsset = 'assets/images/raqeeb_logo.png';
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();

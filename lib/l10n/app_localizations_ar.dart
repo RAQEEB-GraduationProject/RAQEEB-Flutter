@@ -515,7 +515,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get profileMrn => 'رقم السجل الطبي (MRN)';
 
   @override
-  String get profileMrnValue => 'KFSH-904218-ONC';
+  String get profileMrnValue => 'BHY-904218-ONC';
 
   @override
   String get profileAssignedOncologist => 'طبيب الأورام المعالج';
@@ -552,7 +552,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsPatientLabel => 'مريض';
 
   @override
-  String get settingsClinicName => 'مريض أورام KFSH&RC';
+  String get settingsClinicName => 'مريض أورام مستشفى بهية';
 
   @override
   String get settingsAssignedCareTeam => 'فريق الرعاية المعيَّن';
@@ -687,7 +687,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get logoutSyncNote =>
-      'تبقى فحوصاتك المحفوظة وتاريخ العلامات الحيوية وسجلات الأعراض متزامنة بأمان مع KFSH&RC.';
+      'تبقى فحوصاتك المحفوظة وتاريخ العلامات الحيوية وسجلات الأعراض متزامنة بأمان مع مستشفى بهية.';
 
   @override
   String get logoutConfirm => 'نعم، تسجيل الخروج';
@@ -801,4 +801,53 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sosBackToHome => 'الرجوع للرئيسية';
+
+  @override
+  String get analysisBrand => 'رقيب كير';
+
+  @override
+  String get analysisTitle => 'تحليل التقييم اليومي';
+
+  @override
+  String get analysisHeadline => 'جاري تحليل تقييمك';
+
+  @override
+  String get analysisSubtitle =>
+      'نراجع أعراضك وإجاباتك لإعداد تقييم حالتك الصحية. قد يستغرق ذلك لحظات قليلة.';
+
+  @override
+  String get analysisStepSubmittedTitle => 'تم إرسال التقييم';
+
+  @override
+  String get analysisStepSubmittedSubtitle =>
+      'تم تسجيل الأعراض والعلامات الحيوية بأمان';
+
+  @override
+  String get analysisStepAnalyzingTitle => 'تحليل الأعراض المُبلَّغ عنها';
+
+  @override
+  String get analysisStepAnalyzingSubtitle => 'مطابقة الأعراض مع إرشادات الشدة';
+
+  @override
+  String get analysisStepPreparingTitle => 'إعداد تقييمك';
+
+  @override
+  String get analysisStepPreparingSubtitle =>
+      'صياغة التوصيات لفريق الرعاية الخاص بك';
+
+  @override
+  String get analysisStatusCompleted => 'مكتمل';
+
+  @override
+  String get analysisStatusInProgress => 'قيد التنفيذ';
+
+  @override
+  String get analysisStatusUpcoming => 'قادم';
+
+  @override
+  String get analysisSecureNote =>
+      'مُشفَّر ومتزامن مع سجل رعاية الأورام في مستشفى بهية';
+
+  @override
+  String get analysisPleaseWait => 'يرجى الانتظار أثناء معالجة معلوماتك.';
 }

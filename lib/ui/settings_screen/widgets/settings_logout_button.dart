@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:raqeeb/core/theme/app_styles.dart';
 import 'package:raqeeb/l10n/app_localizations.dart';
-import 'package:raqeeb/ui/settings/logout_dialog.dart';
+import 'package:raqeeb/ui/settings_screen/logout_dialog.dart';
 
 class SettingsLogoutButton extends StatelessWidget {
   const SettingsLogoutButton({super.key});

@@ -4,13 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:raqeeb/core/theme/app_styles.dart';
 import 'package:raqeeb/l10n/app_localizations.dart';
 
-import 'package:raqeeb/ui/settings/widgets/preferences_card.dart';
-import 'package:raqeeb/ui/settings/widgets/profile_card.dart';
-import 'package:raqeeb/ui/settings/widgets/section_label.dart';
-import 'package:raqeeb/ui/settings/widgets/settings_app_bar.dart';
-import 'package:raqeeb/ui/settings/widgets/settings_logout_button.dart';
-import 'package:raqeeb/ui/settings/widgets/status_pill.dart';
-import 'package:raqeeb/ui/settings/widgets/support_card.dart';
+import 'package:raqeeb/ui/settings_screen/widgets/preferences_card.dart';
+import 'package:raqeeb/ui/settings_screen/widgets/profile_card.dart';
+import 'package:raqeeb/ui/settings_screen/widgets/section_label.dart';
+import 'package:raqeeb/ui/settings_screen/widgets/settings_app_bar.dart';
+import 'package:raqeeb/ui/settings_screen/widgets/settings_logout_button.dart';
+import 'package:raqeeb/ui/settings_screen/widgets/status_pill.dart';
+import 'package:raqeeb/ui/settings_screen/widgets/support_card.dart';
 
 class SettingsScreen extends StatefulWidget {
   static const String route = '/settings';

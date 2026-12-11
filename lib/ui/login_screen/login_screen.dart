@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:raqeeb/l10n/app_localizations.dart';
 import 'package:raqeeb/ui/login_screen/widgets/blob.dart';
@@ -9,14 +10,12 @@ import 'package:raqeeb/ui/main_shell/main_shell.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_styles.dart';
-
-
-
+import '../../services/auth_service.dart';
 
 enum UserRole { patient, caregiver }
 
 class LoginScreen extends StatefulWidget {
-  static const String route ="/login";
+  static const String route = "/login";
 
   const LoginScreen({super.key});
 
@@ -42,12 +41,32 @@ class _LoginScreenState extends State<LoginScreen> {
 
   Future<void> _login() async {
     if (!_formKey.currentState!.validate()) return;
+
     setState(() => _loading = true);
-    // TODO: call your auth API here
-    await Future.delayed(const Duration(seconds: 1));
+
+    final error = await AuthService().login(
+      _idController.text,
+      _passwordController.text,
+      asCaregiver: _role == UserRole.caregiver,
+    );
+
     if (!mounted) return;
+
     setState(() => _loading = false);
-    Navigator.pushReplacementNamed(context, MainShell.route);
+
+    if (error == null) {
+      Navigator.pushReplacementNamed(
+        context,
+        MainShell.route,
+      );
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(error),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    }
   }
 
   @override
@@ -62,12 +81,18 @@ class _LoginScreenState extends State<LoginScreen> {
           const Positioned(
             top: -60,
             left: -60,
-            child: Blob(coloring: AppColors.softLavender, size: 220),
+            child: Blob(
+              coloring: AppColors.softLavender,
+              size: 220,
+            ),
           ),
           const Positioned(
             top: 20,
             right: -80,
-            child: Blob(coloring: AppColors.powderPink, size: 240),
+            child: Blob(
+              coloring: AppColors.powderPink,
+              size: 240,
+            ),
           ),
           SafeArea(
             child: Center(
@@ -89,7 +114,9 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                         ),
                       ),
+
                       const SizedBox(height: 4),
+
                       Center(
                         child: Text(
                           l.loginWelcomeSubtitle,
@@ -98,14 +125,20 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                         ),
                       ),
+
                       const SizedBox(height: 28),
+
                       Padding(
-                        padding: const EdgeInsets.only(left: 4, bottom: 10),
+                        padding: const EdgeInsets.only(
+                          left: 4,
+                          bottom: 10,
+                        ),
                         child: Text(
                           l.loginContinueAs,
                           style: AppStyles.jakartaMediumMuted12,
                         ),
                       ),
+
                       Row(
                         children: [
                           Expanded(
@@ -113,46 +146,64 @@ class _LoginScreenState extends State<LoginScreen> {
                               title: l.rolePatient,
                               icon: Icons.favorite,
                               isSelected: isPatient,
-                              onTap: () =>
-                                  setState(() => _role = UserRole.patient),
+                              onTap: () {
+                                setState(() {
+                                  _role = UserRole.patient;
+                                });
+                              },
                             ),
                           ),
+
                           const SizedBox(width: 12),
+
                           Expanded(
                             child: RoleCard(
                               title: l.roleCaregiver,
                               icon: Icons.volunteer_activism,
                               isSelected: !isPatient,
-                              onTap: () =>
-                                  setState(() => _role = UserRole.caregiver),
+                              onTap: () {
+                                setState(() {
+                                  _role = UserRole.caregiver;
+                                });
+                              },
                             ),
                           ),
                         ],
                       ),
+
                       const SizedBox(height: 24),
+
                       CustomTextField(
-                        label: isPatient ? l.loginPatientIdLabel : l.loginCaregiverIdLabel,
+                        label: isPatient
+                            ? l.loginPatientIdLabel
+                            : l.loginCaregiverIdLabel,
                         hintText: isPatient
                             ? l.loginPatientIdHint
                             : l.loginCaregiverIdHint,
                         prefixIcon: Icons.badge_outlined,
                         controller: _idController,
-                        validator: (v) => (v == null || v.trim().isEmpty)
-                            ? l.loginIdRequired
-                            : null,
+                        validator: (v) =>
+                            (v == null || v.trim().isEmpty)
+                                ? l.loginIdRequired
+                                : null,
                       ),
+
                       const SizedBox(height: 18),
+
                       CustomTextField(
                         label: l.loginPasswordLabel,
                         hintText: l.loginPasswordHint,
                         prefixIcon: Icons.lock_outline,
                         isPassword: true,
                         controller: _passwordController,
-                        validator: (v) => (v == null || v.length < 6)
-                            ? l.loginPasswordMinLength
-                            : null,
+                        validator: (v) =>
+                            (v == null || v.length < 6)
+                                ? l.loginPasswordMinLength
+                                : null,
                       ),
+
                       const SizedBox(height: 14),
+
                       Row(
                         children: [
                           SizedBox(
@@ -164,11 +215,16 @@ class _LoginScreenState extends State<LoginScreen> {
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(5),
                               ),
-                              onChanged: (v) =>
-                                  setState(() => _rememberMe = v ?? false),
+                              onChanged: (v) {
+                                setState(() {
+                                  _rememberMe = v ?? false;
+                                });
+                              },
                             ),
                           ),
+
                           const SizedBox(width: 8),
+
                           Text(
                             l.loginRememberMe,
                             style: AppStyles.jakartaMediumMuted12.copyWith(
@@ -176,15 +232,17 @@ class _LoginScreenState extends State<LoginScreen> {
                               letterSpacing: 0,
                             ),
                           ),
+
                           const Spacer(),
+
                           GestureDetector(
                             onTap: () {
-                              // TODO: navigate to forgot password
+                              // TODO: Navigate to forgot password.
                             },
                             child: Text(
                               l.loginForgotPassword,
-                              style:
-                                  AppStyles.jakartaMediumPrimaryPink12.copyWith(
+                              style: AppStyles.jakartaMediumPrimaryPink12
+                                  .copyWith(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -192,13 +250,16 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                         ],
                       ),
+
                       const SizedBox(height: 26),
+
                       PrimaryButton(
                         text: l.loginButton,
                         trailingIcon: Icons.arrow_forward,
                         isLoading: _loading,
-                        onPressed: _login,
+                        onPressed: _loading ? null : _login,
                       ),
+
                       const SizedBox(height: 24),
                     ],
                   ),

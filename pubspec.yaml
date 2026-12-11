@@ -36,6 +36,9 @@ dependencies:
   cupertino_icons: ^1.0.8
   google_fonts: ^9.0.0
   flutter_svg: ^2.3.0
+  http: ^1.2.0
+  flutter_secure_storage: ^9.2.0
+
   flutter_localizations:
     sdk: flutter
   intl: any
@@ -66,8 +69,7 @@ flutter:
   generate: true # Add this line
   # To add assets to your application, add an assets section, like this:
   assets:
-      - assets/images/splash_background.png
-      - assets/images/splash_logo.png
+      - assets/images/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

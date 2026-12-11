@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 class Logo extends StatelessWidget {
+  static const String asset = 'assets/images/raqeeb_ribbon.png';
+
   const Logo({super.key});
 
   @override

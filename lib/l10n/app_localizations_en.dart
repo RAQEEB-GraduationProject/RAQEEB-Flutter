@@ -511,7 +511,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileMrn => 'Medical Record No. (MRN)';
 
   @override
-  String get profileMrnValue => 'KFSH-904218-ONC';
+  String get profileMrnValue => 'BHY-904218-ONC';
 
   @override
   String get profileAssignedOncologist => 'Assigned Oncologist';
@@ -548,7 +548,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsPatientLabel => 'Patient';
 
   @override
-  String get settingsClinicName => 'KFSH&RC Oncology Patient';
+  String get settingsClinicName => 'Bahiya Hospital Oncology Patient';
 
   @override
   String get settingsAssignedCareTeam => 'ASSIGNED CARE TEAM';
@@ -687,7 +687,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logoutSyncNote =>
-      'Your saved check-ins, vitals history, and symptom logs remain safely synchronized with KFSH&RC.';
+      'Your saved check-ins, vitals history, and symptom logs remain safely synchronized with Bahiya Hospital.';
 
   @override
   String get logoutConfirm => 'Yes, Log Out';
@@ -801,4 +801,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sosBackToHome => 'Back to Home';
+
+  @override
+  String get analysisBrand => 'RAQEEB CARE';
+
+  @override
+  String get analysisTitle => 'Check In Analysis';
+
+  @override
+  String get analysisHeadline => 'Analyzing Your Check-in';
+
+  @override
+  String get analysisSubtitle =>
+      'We\'re reviewing your symptoms and responses to prepare your health assessment. This may take a few moments.';
+
+  @override
+  String get analysisStepSubmittedTitle => 'Check-in Submitted';
+
+  @override
+  String get analysisStepSubmittedSubtitle =>
+      'Symptoms and vitals safely recorded';
+
+  @override
+  String get analysisStepAnalyzingTitle => 'Analyzing Reported Symptoms';
+
+  @override
+  String get analysisStepAnalyzingSubtitle =>
+      'Cross-referencing reported severity guidelines';
+
+  @override
+  String get analysisStepPreparingTitle => 'Preparing Your Assessment';
+
+  @override
+  String get analysisStepPreparingSubtitle =>
+      'Synthesizing recommendations for your care team';
+
+  @override
+  String get analysisStatusCompleted => 'Completed';
+
+  @override
+  String get analysisStatusInProgress => 'In Progress';
+
+  @override
+  String get analysisStatusUpcoming => 'Upcoming';
+
+  @override
+  String get analysisSecureNote =>
+      'Encrypted & synchronized with Bahiya Hospital Oncology Care Registry';
+
+  @override
+  String get analysisPleaseWait =>
+      'Please wait while we process your information.';
 }
