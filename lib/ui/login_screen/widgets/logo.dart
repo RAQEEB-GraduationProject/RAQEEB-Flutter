@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// RAQEEB logo (wordmark + ribbon + tagline) shown at the top of the login.
 class Logo extends StatelessWidget {
   static const String asset = 'assets/images/raqeeb_ribbon.png';
 
@@ -8,12 +7,18 @@ class Logo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Image.asset(
-      asset,
-      width: 120,
-      fit: BoxFit.contain,
-      // Keeps the screen usable if the asset is missing.
-      errorBuilder: (_, _, _) => const SizedBox(width: 170, height: 100),
+    return ClipRect(
+      child: Align(
+        alignment: const Alignment(0, -0.05),
+        heightFactor: 0.36,
+        child: Image.asset(
+          'assets/images/splash_logo.png',
+          width: 220,
+          height: 220,
+          fit: BoxFit.contain,
+          errorBuilder: (_, _, _) => const SizedBox(width: 160, height: 75),
+        ),
+      ),
     );
   }
 }
